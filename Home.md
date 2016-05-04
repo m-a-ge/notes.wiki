@@ -1,1 +1,1 @@
-Welcome to the notes wiki!
+Here you can find different useful notes regarding wide range of IT topics
