@@ -1,0 +1,1 @@
+This is a place to store different Java-related notes
