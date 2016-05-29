@@ -19,6 +19,8 @@ netstat -tlpn | grep mysql
 ps -ef | grep mysql
 
 grep port /etc/mysql/my.cnf
+
+grep -riI ssmtp /var/log  # finds ssmtp logs
 ```
 
 ```bash
