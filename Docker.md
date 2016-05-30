@@ -123,6 +123,14 @@ docker port web
 docker run -d -e "REDIS_PORT_6379_TCP_ADDR=172.17.0.2" --name web -p 4567:4567 rickfast/oreilly-simple-web-app  # passing environment variable to the web container
 ```
 
+### Graphite + Carbon + Statsd + Grafana
+
+Credits - https://github.com/SamSaffron/graphite_docker
+
+```bash
+docker run -v /data/graphite:/data -e SECRET_KEY='^v#$-*9=v-(0msh$jv0l0_78=%#6$fvf&qa5ds@!%y5s#zcmo6' -p 80:80 -p 3000:3000  -p 2003:2003  -p 2004:2004 -p 7002:7002  -p 8125:8125/udp  -p 8126:8126  -d samsaffron/graphite
+```
+
 ## References
 
 * [Get Started with Docker for Windows](https://docs.docker.com/windows)
