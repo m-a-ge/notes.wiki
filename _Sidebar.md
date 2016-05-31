@@ -3,3 +3,4 @@
 2. [Python] (https://github.com/m-a-ge/notes/wiki/Python)
 3. [Splunk](https://github.com/m-a-ge/notes/wiki/Splunk)
 4. [Docker](https://github.com/m-a-ge/notes/wiki/Docker)
+5. [Windows Tips and Tricks](https://github.com/m-a-ge/notes/wiki/Windows---Tips-and-Tricks)
