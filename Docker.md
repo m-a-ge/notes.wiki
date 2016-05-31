@@ -84,6 +84,131 @@ docker start container1
 docker restart container1
 
 docker rm d563d18c43cb  # removes specified container
+
+docker search alpine
+
+docker pull alpine:latest
+
+docker images
+```
+
+## Docker images
+Layers:
+1. Pick a base image (Linux distribution, Ubuntu for example)
+2. Add additional software (Python interpreter)
+3. Add frameworks depended on additional software (Flask for example)
+4. Configure run command
+5. Configure port mapping
+
+Docker file lists instructions to be performed on an image to produce a new layer. Each instruction corresponds to a layer:
+1. `FROM ubuntu:15.10`
+2. `RUN apt-get install python`
+3. `RUN pip install flask`
+4. `ADD app.py`
+5. `EXPOSE 5000`
+
+Dockerfile:
+```
+FROM ubuntu:15.10
+RUN apt-get install python
+RUN pip install flask
+ADD app.py
+EXPOSE 5000
+ENTRYPOINT python app.py
+```
+We can put our dockerfile in a version control system and revert any changes to it or automate them.
+
+### Search for images
+```bash
+docker search alpine
+```
+
+### Create an image from an existing container
+Let's create a node.js app based on Alpine Linux:
+```bash
+docker pull alpine
+
+docker run -i -t alpine /bin/sh
+> apk update  # apk - package manager for Alpine Linux
+> apk add nodejs  # installing node.js
+> node --version  # verification
+> mkdir average
+> cd average
+> apk nano
+> nano average.js
+...
+#!/usr/bin/env node
+var sum = 0;
+var count = 0;
+process.argv.forEach(function (val, index, array) {
+  if(index > 1) {
+    sum += parseInt(val);
+    count++;
+  }
+});
+console.log(sum / count);
+...
+> chmod +x average.js  # make it executable
+> ./average.js 3 4 5  # a quick test
+> hostname  # prints container id
+> exit
+
+docker commit -m 'installed node and wrote average application' 08a8cc8361ae  # commiting changes to the container
+
+docker run YOUR_IMAGE_ID_FROM_COMMIT average/average.js 3 4 5  # running with new image id
+```
+
+### Creating images from Dockerfile
+Example:
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+RUN apk update && apk add nodejs
+RUN mkdir average
+ADD average.js average/
+WORKDIR average
+ENTRYPOINT ["node","average.js"]
+```
+
+#### Building an image from Dockerfile
+```bash
+docker build .
+docker build -t ilyakhadykin/average .  # specifying name with -t
+```
+
+#### `CMD` and `ENTRYPOINT` in Dockerfile
+We can overwrite commands while running the container with 'docker run`
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+CMD ["ping", "google.com"]
+```
+#### Shell form
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+CMD echo $PATH
+```
+
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+CMD ping google.com
+```
+
+We pass arguments to the container with 'docker run`
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+ENTRYPOINT ["ping"]
+```
+#### Example
+```
+FROM ruby
+EXPOSE 4567
+ENTRYPOINT ["bundle","exec","rackup","-p","4567","--host","0.0.0.0"]
+ONBUILD ADD . /
+ONBUILD RUN bundle install
 ```
 
 ## Debugging
@@ -129,6 +254,34 @@ Credits - https://github.com/SamSaffron/graphite_docker
 
 ```bash
 docker run -v /data/graphite:/data -e SECRET_KEY='^v#$-*9=v-(0msh$jv0l0_78=%#6$fvf&qa5ds@!%y5s#zcmo6' -p 80:80 -p 3000:3000  -p 2003:2003  -p 2004:2004 -p 7002:7002  -p 8125:8125/udp  -p 8126:8126  -d samsaffron/graphite
+```
+
+### Building container for Ruby Web App with Sinatra and Redis
+```bash
+docker run -d -p 6379:6379 --name redis redis
+```
+We use container`s name in the code since we use `--link` to link several containers.
+```Ruby
+require 'sinatra'
+require 'redis'
+
+set :bind, '0.0.0.0'
+
+configure do
+  $redis = Redis.new(:host => 'redis')
+end
+
+get '/' do
+  count = $redis.incr('count')
+  
+  "<h1>Hello World!</h1>"\
+  "<p>This page has been viewed #{count} times</p>"
+end
+```
+
+```bash
+docker build -t ilyakhadykin\counter .
+docker run -p 4567:4567 --link redis:redis ilyakhadykin/counter
 ```
 
 ## References
