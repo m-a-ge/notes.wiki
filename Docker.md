@@ -504,6 +504,14 @@ docker build -t ilyakhadykin\counter .
 docker run -p 4567:4567 --link redis:redis ilyakhadykin/counter
 ```
 
+# FAQ
+Q: How to remove old Docker containers?
+A: Use the following one-liner:
+```bash
+docker ps -a | grep 'weeks ago' | awk '{print $1}' | xargs --no-run-if-empty docker rm
+```
+Credit - http://stackoverflow.com/a/17237701 and https://twitter.com/jpetazzo/status/347431091415703552
+
 ## References
 
 * [Learning Docker](https://www.safaribooksonline.com/library/view/learning-docker/9781491956885/)
