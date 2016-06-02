@@ -382,6 +382,70 @@ services:
     image: redis:3.0.7
 ```
 
+## Docker Swarm
+To keep track of available nodes you'll need key-value store, zookeeper for example.
+```
+docker run -d -p 2181:2181 --name zookeeper jplock/zookeeper
+```
+
+Swarm Master
+```
+docker run -d -p 3376:3376 --name manager -t -v /var/lib/boot2docker:/certs:ro swarm manage -H tcp://0.0.0.0:3376 --tlsverify --tlscacaert=/certs/ca.pem --tlscert=/certs/server.pem --tlskey=/certs/server-key.pem zk://192.168.99.100:2181
+
+docker-machine create --driver virtualbox node1
+
+eval $(docker-machine env node1)
+docker run -d swarm join --addr $(docker-machine ip node1):2376 zk://192.168.100:2181
+
+docker-machine create --driver virtualbox node2
+
+eval $(docker-machine env node2)
+docker run -d swarm join --addr $(docker-machine ip node2):2376 zk://192.168.100:2181
+
+eval $(docker-machine env default)
+export DOCKER_HOST=192.168.99.100:3376
+
+docker run -d -P rickfast/hello-oreilly-http
+docker run -d -P rickfast/hello-oreilly-http
+docker run -d -P rickfast/hello-oreilly-http
+```
+
+### Overlay Network
+To keep track of available nodes you'll need key-value store, zookeeper for example.
+```
+docker run -d -p 2181:2181 --name zookeeper jplock/zookeeper
+```
+Next we should create Swarm Master and nodes:
+```bash
+# creating swarm master using docker-machine and overlay network
+docker-machine create -d virtualbox --swarm --swarm-master --swarm-discovery="zk://192.168.99.100:2181/swarm" --engine-opt="cluster-store=zk://192.168.99.100:2181/overlay" --engine-opt="cluster-advertise=eth1:2376" swarm-master
+
+# creating node1 using the same params as swarm master
+docker-machine create -d virtualbox --swarm --swarm-master --swarm-discovery="zk://192.168.99.100:2181/swarm" --engine-opt="cluster-store=zk://192.168.99.100:2181/overlay" --engine-opt="cluster-advertise=eth1:2376" node1
+
+# creating node1 using the same params as swarm master
+docker-machine create -d virtualbox --swarm --swarm-master --swarm-discovery="zk://192.168.99.100:2181/swarm" --engine-opt="cluster-store=zk://192.168.99.100:2181/overlay" --engine-opt="cluster-advertise=eth1:2376" node2
+
+# switching to newly create swarm master
+eval $(docker-machine env --swarm swarm-master)
+docker network create --driver overlay overlay-net
+
+# starting an actual application containers
+docker run --name counter -p 4567:4567 -d --net=overlay-net --env="constraint:node==node1" rickfast/counter
+docker run --name redis -p 4567:4567 -d --net=overlay-net --env="constraint:node==node2" redis
+
+docker ps
+```
+
+## Logging Drivers
+```
+docker run --log-driver=json-file rickfast/hello-oreilly
+
+docker run --name splunk -p 8000:8000 -p 8088:8088 -d outcoldman/splunk:6.3.3
+
+docker run --name hello --log-driver=splunk --log-opt splunk-token=xxxx-xxx-xxxxx-xxx --log-opt splunk-url=http://192.168.99.100:8088 --log-opt splunk-sourcetype=Docker rickfast/hello-oreilly-http
+```
+
 ## Examples
 
 ### Run Web Application which uses Redis
@@ -442,4 +506,7 @@ docker run -p 4567:4567 --link redis:redis ilyakhadykin/counter
 
 ## References
 
+* [Learning Docker](https://www.safaribooksonline.com/library/view/learning-docker/9781491956885/)
 * [Get Started with Docker for Windows](https://docs.docker.com/windows)
+* [Getting Started: FAQs](https://github.com/docker/docker-birthday-3/blob/master/tutorial.md)
+* [Official Documentation](https://docs.docker.com/)
