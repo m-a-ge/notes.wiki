@@ -226,6 +226,162 @@ docker inspect --format='{{.NetworkSettins.IPAddress}}' redis  # Go programming 
 docker exec -i -t redis /bin/bash  # runs a new process in the container
 ```
 
+## Docker Networking
+
+Docker runs 3 networks by default (host network is a network which host uses, bridge is an internal network):
+```
+NETWORK ID          NAME                DRIVER
+1b6bdd696f2e        bridge              bridge
+066b36dc618c        host                host
+a32ce4ad6468        none                null
+```
+
+```bash
+docker network ls
+
+docker-machine ssh default
+> ifconfig
+
+docker run -d -P --net none --name no-network-app rickfast/hello-oreilly-http
+docker exec -i -t no-network-app /bin/sh
+> ifconfig
+```
+
+### User Defined Networks
+By create our own networks we can isolate containers even more.
+```bash
+docker network create --driver bridge my-network
+```
+#### Docker DNS in User Defined Networks
+```bash
+docker network create --driver bridge dns-test
+
+docker network ls
+
+docker run -d --net dns-test --name dns-test-app rickfast/oreilly-dns-test
+docker run alpine wget -qO- dns-test-app:4567  # wget: bad address 'dns-test-app:4567'
+docker run --net dns-test alpine wget -qO- dns-test-app:4567  # You found me! My IP is 172.18.0.2
+```
+
+##### DNS Alias as additional DNS Name
+```bash
+docker run -d --net dns-test --name dns-test-app --net-alias dns-alias rickfast/oreilly-dns-test
+
+docker run --net dns-test alpine wget -qO- dns-test-app:4567  # still works
+docker run --net dns-test alpine wget -qO- dns-alias:4567  # also works
+```
+
+## Data Volumes
+ClusterHQ (https://clusterhq.com/) - Container data managment for the entire lifecycle of your app
+```bash
+docker run -d -p 5984:5984 -v $(pwd)/data:/usr/local/var/lib/couchdb --name couchdb klaemo/couchdb
+docker run -P alpine /bin/sh -c "apk update && apk add curl; curl -X PUT http://192.168.99.100:5984/db"  # creating db
+docker run -P alpine /bin/sh -c "apk update && apk add curl; curl -H 'Content-Type: application/json' -X POST http://192.168.99.100:5984/db -d '{\"value\":\"CouchDB is awesome\"}'"  # creating document
+docker run -P alpine /bin/sh -c "apk update && apk add curl; curl http://192.168.99.100:5984/db/f0b25cd18d25ea1e3c8a026012000412"  # retrieving created document
+```
+
+### Data Volume Containers
+```bash
+docker create -v /usr/local/var/lib/couchdb --name db-data debian:jessie /bin/true
+docker ps -a
+
+docker run -d -p 5984:5984 -v /usr/local/var/lib/couchdb --name db1 --volumes-from db-data klaemo/couchdb
+docker run -d -p 5985:5985 -v /usr/local/var/lib/couchdb --name db2 --volumes-from db-data klaemo/couchdb
+```
+
+## Docker Compose
+Managing a group of containers as a single unit
+
+docker-compose.yml:
+```
+version "2"
+services:
+  kv-store-1:
+    image: redis
+  kv-store-2:
+    image: redis
+```
+kv-store-1/* - containers
+
+```
+docker-compose up
+docker-compose up -d
+```
+
+### Docker Compose Example: ELK Stack
+Logstash collects log files and sends them to Elasticsearch
+Kibana is UI which visualizes index data in Elasticsearch or quires them.
+docker-compose.yml:
+```
+version: '2'
+services:
+  elasticsearch:
+    image: elasticsearch:2.2.1
+  kibana:
+    image: kibana:4.4.2
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+  logstash:
+      image: logstash:2.2.2
+      command: -e 'input { tcp { port => 5555 } } output { elasticsearch { hosts => ['elasticsearch:9200'] } }'
+      ports:
+        - "5555:5555"
+      depends_on:
+        - elasticsearch
+```
+Run the composition:
+```
+docker-compose up
+```
+
+### Docker Compose Example: Ruby Web App + Redis
+App`s code:
+```ruby
+require 'sinatra'
+require 'redis'
+
+set :bind, '0.0.0.0'
+
+configure do
+  $redis = Redis.new(:host => 'redis')
+end
+
+get '/' do
+  count = $redis.incr('count')
+
+  "<h1>Hello World!</h1>"\
+  "<p>This page has been viewed #{count} times</p>"
+end
+```
+Dockerfile:
+```
+FROM alpine
+MAINTAINER ilya.khadykin <mageofit@gmail.com>
+RUN apk update && apk add ruby
+RUN gem install sinatra --no-ri --no-rdoc
+RUN gem install redis --no-ri --no-rdoc
+ADD counter.rb counter.rb
+EXPOSE 4567
+ENTRYPOINT ["ruby", "counter.rb"]
+```
+docker-compose.yml:
+```
+version: '2'
+services:
+  counter:
+    build: .
+    ports:
+      - "4567:4567"
+    depends_on:
+      - redis
+  redis:
+    image: redis:3.0.7
+```
+
 ## Examples
 
 ### Run Web Application which uses Redis
