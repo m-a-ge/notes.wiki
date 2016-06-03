@@ -45,6 +45,20 @@ Docker Toolbox was created to simplify this process for us, it contains the foll
 * the Docker QuickStart shell preconfigured for a Docker command-line environment
 * Oracle VM VirtualBox
 
+### Linux
+
+Ubuntu - https://docs.docker.com/engine/installation/linux/ubuntulinux/
+
+## Docker commands
+
+| Command | Purpose | 
+|---|---|
+| `docker build`	| Build a Docker image. |
+| `docker run`	| Run a Docker image as a container. |
+| `docker commit`	| Commit a Docker container as an image. |
+| `docker tag`	| Tag a Docker image. |
+
+
 ## Docker Machine
 
 ```bash
@@ -446,6 +460,15 @@ docker run --name splunk -p 8000:8000 -p 8088:8088 -d outcoldman/splunk:6.3.3
 docker run --name hello --log-driver=splunk --log-opt splunk-token=xxxx-xxx-xxxxx-xxx --log-opt splunk-url=http://192.168.99.100:8088 --log-opt splunk-sourcetype=Docker rickfast/hello-oreilly-http
 ```
 
+### Restart Policies
+The docker run --restart flag allows you to apply a set of rules to be followed (a so-called “restart policy”) when the container terminates.
+
+| Policy | Description |
+| ------ | ----------- |
+| no	| Do not restart when container exits |
+| always	| Always restart when container exits |
+| on-failure[:max-retry]	| Restart only on failure |
+
 ## Examples
 
 ### Run Web Application which uses Redis
@@ -517,9 +540,29 @@ docker rm $(docker ps -q -f status=exited)
 ```
 Credit - http://stackoverflow.com/a/29474367
 
+Q: How to change where Docker stores its data?
+
+A: Stop and start the Docker daemon, specifying the new location with the `-g` flag.
+```
+docker daemon -g /home/dockeruser/mydocker
+```
+If you want to make this move permanent, you’ll need to configure your host system’s startup process accordingly.
+
+
+Problem: You want a way to host your images locally.
+Solution: Set up a registry server on your local network.
+```bash
+docker run -d -p 5000:5000 -v $HOME/registry:/var/lib/registry registry:2
+```
+
+Problem: You have a VM you want to convert to a Docker image.
+Solution: Create a TAR file of your VM filesystem, using either `qemu-nbd` (available as part of the qemu-utils package on Ubuntu), tar over ssh, or another method, and use the ADD command in a Dockerfile on your TAR to create your image.
+The `ADD` Dockerfile command (unlike its sibling command `COPY`) unpacks TAR files (as well as gzipped files and other similar file types) when placed in an image like this.
+
 ## References
 
 * [Learning Docker](https://www.safaribooksonline.com/library/view/learning-docker/9781491956885/)
+* [Docker in Practice](https://www.safaribooksonline.com/library/view/docker-in-practice/9781617292729/)
 * [Get Started with Docker for Windows](https://docs.docker.com/windows)
 * [Getting Started: FAQs](https://github.com/docker/docker-birthday-3/blob/master/tutorial.md)
 * [Official Documentation](https://docs.docker.com/)
