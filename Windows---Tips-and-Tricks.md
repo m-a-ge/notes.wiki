@@ -92,7 +92,7 @@ Run, cmd /c “ipconfig /flushdns”
 MsgBox, Browser Session is Cleaned.
 ```
 
-## How to find out what groups are assigned to the user
+### How to find out what groups are assigned to the user
 ```
 net user <userName> /domain | find "Group"
 ```
