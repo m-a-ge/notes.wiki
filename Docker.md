@@ -174,17 +174,17 @@ docker run YOUR_IMAGE_ID_FROM_COMMIT average/average.js 3 4 5  # running with ne
 
 ### Dockerfile instructions
 
-FROM <image-name> — first line of Dockerfile, base for an image
-MAINTAINER <your-name> — who is responsible for supporting the image
-RUN <cmd> — run <cmd> inside the container
-CMD <cmd> — usually the last command, defines what command should be run by default when container runs 
-EXPOSE <port> — list of ports that will be listening by the container
-ENV <key> <value> — create environment variable
-ADD <path> <path> — copy file/directory inside an image (URL can be used a first argument).
-ENTRYPOINT <cmd> — <cmd> will be run when container starts (by default /bin/sh -c).
-USER <name> — change user inside container
-WORKDIR <path> — change directory inside the container
-ONBUILD [INSTRUCTION] — run the instruction only if the image is used for building another image 
+* FROM <image-name> — first line of Dockerfile, base for an image
+* MAINTAINER <your-name> — who is responsible for supporting the image
+* RUN <cmd> — run <cmd> inside the container
+* CMD <cmd> — usually the last command, defines what command should be run by default when container runs 
+* EXPOSE <port> — list of ports that will be listening by the container
+* ENV <key> <value> — create environment variable
+* ADD <path> <path> — copy file/directory inside an image (URL can be used a first argument).
+* ENTRYPOINT <cmd> — <cmd> will be run when container starts (by default /bin/sh -c).
+* USER <name> — change user inside container
+* WORKDIR <path> — change directory inside the container
+* ONBUILD [INSTRUCTION] — run the instruction only if the image is used for building another image 
 
 ### Creating images from Dockerfile
 Example:
