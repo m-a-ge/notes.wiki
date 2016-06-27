@@ -4,3 +4,45 @@
 * Current version: 3.3.* (2016-06-23)
 
 Convention over configuration
+
+## What is Maven?
+
+* Maven is a build tool
+* Dependency management tool
+* Project management tool 
+* Standardized approach to building software
+* Command line tool
+* IDE integration
+
+## Project Object Model (POM)
+
+POM is an .xml file
+
+* describes, configures and customizes a Maven Project
+* Maven reads the `pom.xml` file to build a project
+* defines the "address" for the project artifact  using a coordinate system
+* specifies project information, plugins, goals, dependencies and profiles
+
+## Repositories
+
+* hold build artifacts and dependencies of varying types
+* Local repositories (local cache)
+* remote repositories
+* local repository takes precedence during dependency resolution 
+
+The Central Repository
+
+## Plugins and Goals
+
+* Plugin is a collection of goals
+* Example: `compiler plugin`
+* Goals perform the actions in Maven builds
+* All work is done via plugins and goals
+* Called independently or as part of a lifecycle phase
+
+## Lifecicle and phases
+
+* Lifecycle is a sequence of named phases
+* Phases are executed sequentially
+* 3 lifecycles: `clean`, `default`, `site`
+* Executing a phase executes all previous phases
