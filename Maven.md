@@ -14,6 +14,11 @@ Convention over configuration
 * Command line tool
 * IDE integration
 
+
+## How Does Maven Work?
+
+![How Does Maven Work](http://i.imgur.com/e0KxB2g.png)
+
 ## Project Object Model (POM)
 
 POM is an .xml file
@@ -46,3 +51,30 @@ The Central Repository
 * Phases are executed sequentially
 * 3 lifecycles: `clean`, `default`, `site`
 * Executing a phase executes all previous phases
+
+Executing install phase:
+```
+mvn install
+```
+
+## Installation
+
+Follow the instructions on the official website - http://maven.apache.org/
+
+## pom.xml example
+
+```xml
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>maven-hello-world</artifactId>
+	<groupId>com.example.maven.demo</groupId>
+	<version>1.0</version>
+	<packaging>jar</packaging>
+</project>
+```
+
+Build with `mvn package`
+
+## References
+
+* https://www.safaribooksonline.com/library/view/learning-apache-maven/9781771373661/
