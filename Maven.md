@@ -75,6 +75,20 @@ Follow the instructions on the official website - http://maven.apache.org/
 
 Build with `mvn package`
 
+
+## Maven Standard Directory Layout
+
+More info - https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
+
+## Inheritance in Maven and Base `pom.xml`
+
+Base `pom.xml` is located in `C:\apache-maven-3.3.9\lib\maven-model-builder-3.3.9.jar` (Windows)
+
+## Commands 
+
+`mvn site` - create a static web site about the project based on information from `pom.xml`
+`mvn help:effective-pom` - see the actual `pom.xml` with all inherited settings
+
 ## References
 
 * https://www.safaribooksonline.com/library/view/learning-apache-maven/9781771373661/
