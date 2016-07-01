@@ -75,7 +75,6 @@ Follow the instructions on the official website - http://maven.apache.org/
 
 Build with `mvn package`
 
-
 ## Maven Standard Directory Layout
 
 More info - https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
@@ -84,10 +83,38 @@ More info - https://maven.apache.org/guides/introduction/introduction-to-the-sta
 
 Base `pom.xml` is located in `C:\apache-maven-3.3.9\lib\maven-model-builder-3.3.9.jar` (Windows)
 
+## Environments in Maven
+
+You can configure your environment using `<profiles>`
+
+```xml
+<profiles>
+  <profile>
+    <id>production</id>
+  </profile>
+</profiles>
+```
+
+Run created `production` profile with `mvn -Pproduction package`
+
+## Environment Variables in Maven
+
+Environment variable should be set up  in OS
+
+```xml
+<activation>
+  <property>
+    <name>env.PACKAGE_ENV</name>
+    <value>PROD</value>
+  <property>
+</activation>
+```
+
 ## Commands 
 
 `mvn site` - create a static web site about the project based on information from `pom.xml`
 `mvn help:effective-pom` - see the actual `pom.xml` with all inherited settings
+`mvn archetype:generate` - create `pom.xml` from template
 
 ## References
 
