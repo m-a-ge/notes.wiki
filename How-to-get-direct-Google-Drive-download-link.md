@@ -1,5 +1,3 @@
-# How to get direct Google Drive download link
-
 This note is based on the blog post [Google Drive direct download link creation for shared files](https://blog.rudeotter.com/google-drive-direct-download-link/)
 
 1. First of all you have to upload the file to Google Drive
