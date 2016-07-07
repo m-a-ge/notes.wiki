@@ -6,6 +6,25 @@
 git commit -m 'Short summary of your changes`
 ```
 
+## commit hash
+
+```sh
+git log
+```
+
+## relative refs
+
+One of the most common ways I use relative refs is to move branches around. You can directly reassign a branch to a commit with the `-f` option.
+
+```sh
+^
+git checkout master^
+git checkout HEAD^
+
+~
+git branch -f master HEAD~3
+```
+
 ## branching
 
 Branches are pointers to a specific commit
@@ -35,11 +54,59 @@ git merge [branch_name]
 ```
 Don't forget to switch to right branch first!
 
+## Reversing Changes in Git
+
+There are two primary ways to undo changes in Git: 
+* one is using `git reset` and 
+* the other is using `git revert`
+
+`git reset` reverts changes by moving a branch reference backwards in time to an older commit. In this sense you can think of it as "rewriting history;" `git reset` will move a branch backwards as if the commit had never been made in the first place.
+
+```sh
+git reset HEAD~1
+```
+
+While reseting works great for local branches on your own machine, its method of "rewriting history" doesn't work for remote branches that others are using.
+
+In order to reverse changes and share those reversed changes with others, we need to use `git revert`.
+
+```sh
+git revert HEAD
+```
+
+## Moving Work Around
+
+`git cherry-pick` is a very straightforward way of saying that you would like to copy a series of commits below your current location (`HEAD`).
+
+Git `cherry-pick` is great when you know which commits you want (and you know their corresponding hashes) -- it's hard to beat the simplicity it provides.
+
+```sh
+git cherry-pick <Commit1> <Commit2> <...>
+```
+
 ## Rebasing branches
 
 Rebasing essentially takes a set of commits, "copies" them, and plops them down somewhere else.
 ```sh
 git rebase [branch_name]
+```
+
+## Git Interactive Rebase
+
+All interactive rebase means is using the `rebase` command with the `-i` option.
+
+If you include this option, git will open up a UI to show you which commits are about to be copied below the target of the rebase. It also shows their commit hashes and messages, which is great for getting a bearing on what's what.
+
+For "real" git, the UI window means opening up a file in a text editor like `vim`. 
+
+When the interactive `rebase` dialog opens, you have the ability to do 3 things:
+
+1. You can reorder commits simply by changing their order in the UI 
+2. You can choose to completely omit some commits. This is designated by `pick` -- toggling pick off means you want to drop the commit.
+3. Lastly, you can squash commits.
+
+```sh
+git rebase -i HEAD~4
 ```
 
 ## HEAD
@@ -59,6 +126,22 @@ HEAD -> master -> C1
 ```sh
 git checkout [commit_hash]
 ```
+
+## Locally stacked commits
+
+We can use the following commands:
+* `git rebase -i`
+* `git cherry-pick`
+
+## Juggling Commits
+
+Our steps:
+
+* We will re-order the commits so the one we want to change is on top with `git rebase -i`
+* We will `commit --amend` to make the slight modification
+* Then we will re-order the commits back to how they were previously with `git rebase -i`
+* Finally, we will move master to this updated part of the tree to finish the level
+
 
 # Settings
 
