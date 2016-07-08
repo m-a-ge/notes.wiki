@@ -110,6 +110,12 @@ Environment variable should be set up  in OS
 </activation>
 ```
 
+## Passing environment variable to Maven
+
+```sh
+mvn -DmyVariable=someValue install
+```
+
 ## Commands 
 
 `mvn site` - create a static web site about the project based on information from `pom.xml`
