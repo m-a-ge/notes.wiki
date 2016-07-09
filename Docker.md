@@ -580,3 +580,413 @@ The `ADD` Dockerfile command (unlike its sibling command `COPY`) unpacks TAR fil
 * [Get Started with Docker for Windows](https://docs.docker.com/windows)
 * [Getting Started: FAQs](https://github.com/docker/docker-birthday-3/blob/master/tutorial.md)
 * [Official Documentation](https://docs.docker.com/)
+* https://training.docker.com/
+* http://www.slideshare.net/jpetazzo/docker-linux-containers-lxc-and-security
+* https://docs.docker.com/registry/
+
+# Unsorted Notes (On Review)
+
+# Docker Orchestration:
+
+## Docker Machine
+Tool that privisions Docker hosts and installs the Docker Engine on them
+
+## Docker Swarm
+Tool that clusters many Engines and schedules containers
+
+## Docker Compose
+Tool to create and manage multi-container appplications
+
+
+# Benefits of Docker
+
+## Separation of concerns
+* Developers focus on building their apps
+* System admins focus on deployment
+
+## Fast development cycle
+Containers can be spin up in seconds
+
+## Application portability
+* Build in one environment, ship to another
+
+## Scalability
+* Easily spin up new containers if needed
+
+## Run more apps on one host machine
+
+
+## Creating a Container
+
+`docker run [options] [image] [command] [args]`
+
+```
+docker run ubuntu:14.04 echo "Hello World"
+docker run ubuntu ps ax
+
+docker run -ti ubuntu /bin/bash
+> adduser test
+```
+
+docker run creates a new container
+
+# Container Processes
+
+PID 1
+
+Ctrl + P + Q - exiting container without closing it
+
+
+# Container ID
+`docker ps -a`
+
+* Long ID obtained by inspecting a container
+* Short ID
+
+# Running in Detached Mode
+
+`docker run -d centos ping 127.0.01 -c 100`
+
+`docker logs [container_id]`
+
+```
+docker run -d -P tomcat
+```
+
+# Image Layers
+* Images are comprised of multiple layers
+* A layer is also just another image
+* Every image contains a base layer
+* Docker uses a copy on write system
+* Layers are read only
+
+The Container Writable Layer
+* Docker creates a top writable layer for containers
+* Parent images are read only
+* All changes are made at the writable layer
+
+# Docker Commit - commits a container as an image
+
+`docker commit [container_id] ilyakhadykin/applicaion-name:1.0`
+
+
+# Dockerfile
+
+Build Cache
+
+A Dockerfile is a configuration file that contains instructions for building a Docker image
+
+More effective way to build images compared to using `docker commit`
+
+Easily fits into your continuous integration and deployment process
+
+
+## Run Instruction == New Commit
+
+## Docker Build
+
+docker build [options] [path]
+
+Docker client pack all the files into .tar and send it to the deamon
+
+docker build -t repositoy/image-name:latest .
+
+## CMD Instruction 
+
+* CMD defines a default command to execute when a container is created
+* CMD performes no action during the image build
+* Shell format and EXEC format
+* Can only be specified once in a Dockerfile
+* Can be overridden at run time
+
+Shell format (runs in a shell):
+`CMD ping 127.0.0.1 -c 30`
+Exec format (is supplied with json array of arguments):
+CMD ["ping", "127.0.0.1", "-c", 30]
+
+## ENTRYPOINT Instruction
+
+* Defines the command that will run when a container is executed
+* Run time arguments and CMD instruction are passed as parameters to the ENTRYPOINT instruction
+* Shell and EXEC form
+* EXEC form preferred as shell form cannot accept arguments at run time
+* Container essentially runs as an executable
+
+`ENTRYPOINT ['ping']`
+
+# Starting and Stop Containers
+
+# Getting terminal access
+
+docker exec -it [container ID] /bin/bash
+
+# Deleting Containers
+
+docker rm -f [container id]
+
+# Deleting local images
+
+docker rmi [image name or id]
+
+
+# Pushing Images to Docker Hub
+
+docker push [repo:tag]
+
+Local repo must have same name and tag as the Docker Hub repo
+
+# Volumes
+
+A Volume is a designated directory in a container, which is designed to persist data, independent of the container`s life cycle
+
+* Volume changes are excluded when updating an image
+* Persist when a container is deleted
+* Can be mapped to a host folder
+* Can be shared between containers
+
+## Mount a Volume
+
+* Volumes are mounted when creating or executing a container
+* Can be mapped to a host directory
+* Volume paths specified must be absolute
+
+docker run -it -v /data/src:/test/src nginx:1.7
+
+## Volumes in Dockerfile
+
+* VOLUME instruction creates a mount point
+* Can specify arguments JSON array of string
+* Cannot map volumes to host directories
+* Volumes are initialized when the container is executed
+
+## Uses of volumes
+
+* De-couple the data that is stored from the container which created the data
+* Good for sharing data between containers (Can setup a data containers which has a volume you mount in other containers)
+* Mounting directories from the host is good for testing purposes but generally not recommended for production use
+
+# Container Networking Features
+
+## Mapping ports
+
+`docker run -d -p 8080:80 nginx:1.7`
+'docker run -d -P nginx:1.7' ports from 49153 to 65535, only aplies for EXPOSE instruction
+
+## Linking Containers
+
+Linking is a communicaion method between containers which allows them to securely transfer data from one to another
+
+Links are established using container names
+
+```
+docker run -d --name database postgres
+
+docker run -d -P --name website --link database:db nginx
+```
+db is an alias -> cat /etc/hosts
+
+## Uses of Linking
+
+* Essential for micro service application architecure
+* Containers can talk to each other without having to expose ports to the host
+* Example
+** Container with Tomcat running
+** Container with MySQL running
+** Application on Tomcat needs to connect to MySQL
+
+# Docker in Continuous Integration
+
+## Docker Hub Auto Build
+
+docker inspect databse | grep IPAddress
+
+# Container logging
+
+* Container PID 1 process output can be viewed with `docker logs` command
+
+```
+docker logs <container name or id>
+
+docker logs -f --tail 1 <container name or id>
+
+docker run -d -P -v /nginxlogs:/var/log/nginx nginx
+```
+
+# Inspecting a container
+
+* `docker inspect` command displays all the details about a container
+* Outputs details in JSON array
+* Use grep to find a specific property
+
+```
+docker inspect <container name>
+
+docker inspect <container name> | grep IPAddress
+
+docker inspect --format {{.NetworkSettings.IPAddress}} <container name or id>
+```
+
+# Starting and stopping Docker daemon
+
+```
+sudo service docker stop
+sudo service docker start
+sudo service docker restart
+
+sudo kill $(pidof docker)
+
+sudo docker -d &
+```
+
+## Docker daemon upstart configuration file
+
+* Located in /etc/default/docker
+* Use DOCKER_OPTS to control the startup options for the daemon when running as a service
+* Restart the service for changes to take effect
+
+```
+DOCKER_OPTS="--log-level debug --insecure-registry myserver.org:5000"
+```
+
+## Docker daemon logging
+
+* Levels (Debug, Info, Warn, Error, Fatal)
+
+```
+sudo docker -d --log-level=debug
+
+DOCKER_OPTS="--log-level debug"
+```
+
+# Security
+
+## Linux containers and security
+
+* Docker helps make applications safer as it provides a reduced set of default privileges and capabilities
+* Namespaces provide an isolated view of the system. Each container has its own
+** IPC, network stack, root file system etc
+* Processes running in one container cannot see and effect processes in another container
+* Control groups (Cgroups) isolate resource usage per container
+** Ensures that a compromised container won't bring down the entire host by exhusting resources (during DDoS)
+
+## Security considerations
+
+* Docker daemon needs to run as root
+* Only ensure that trusted users can control the Docker daemon
+** Watch who you add to docker group
+* if binding the daemon to a TCP socket, secure it with TLS
+* Use Linux hardening solution
+** Apparmor
+* SELinux
+* GRSEC
+
+# Docker Machine
+
+Docker Machine is a tool that automatically provisions Docker hosts and installs the Docker Engine on them
+
+* Create additional hosts on your own computer
+* Create hosts on cloud providers (e.g. Amazon AWS, DigitalOcean etc...)
+* Machine creates the server, installs Docker and configures the Docker client
+
+```
+docker-machine create -d virtualbox --engine-env HTTP_PROXY=http://proxy.vlg.sperasoft.com:3129 --engine-env HTTPS_PROXY=http://proxy.vlg.sperasoft.com:3129 default
+
+docker-machine create --driver digitalocean --digitalocean-access-tocken <your access token> --digitalocean-size 2gb testhost
+```
+
+## Installing Machine
+
+* Download the binary for the operating system
+* Place the binary into a directory of your choice
+* Add the directory to your system environment PATH
+
+```
+docker-machine ls
+
+docker-machine ssh host3
+```
+
+# Docker Swarm
+
+Docker Swarm is a tool that clusters Docker hosts and schedules containers
+
+* Turns a pool of host machines into a single virtual host
+* Ships with simple scheduling backend
+* Supports many discovery backends (using Swarm agent):
+** Hosted discovery
+** etcd
+** Consul
+** ZooKeeper
+** Static files
+
+## How Swarm works
+
+* On the machine that you will use as the Swarm master, run a command to create the cluster
+* Start Swarm master
+* For each node with Docker installed, run a command to start the Swarm agent
+* Note: Agents can be started before or after the master
+
+Installing and running Swarm
+
+* Swarm image on Docker Hub
+* Swarm containers can be run from the image to do the following:
+** Create a cluster
+** Start the Swarm manager
+** Join nodes to the cluster
+** List nodes on a cluster
+
+Only works using TCP (not UNIX socket)
+```
+DOCKER_HOST=localhost:2375
+export DOCKER_HOST
+```
+
+```
+docker run -rm swarm create  # getting cluster tocken
+docker run -d -P swarm manage token://<cluster token>  # starting a manager
+docker run -d swarm join --addr=<node ip>:<daemon port> token://<cluster token>  # adding a node
+export DOCKER_HOST=127.0.0.1:<swarm port> # pointing the Docker client to Swarm
+docker version  # verifiyng the setup
+docker info  # listing available nodes
+docker run -d -P nginx  # running containers using docker Swarm
+```
+
+# Docker Compose
+
+Docker Compose is a tool for creating and managing multicontainer applications
+
+* Containers are all defined in a single file called docker-compose.yml
+* Each container runs a particular component/service of your application. For example:
+** Web front end
+** User authentication
+** Payments
+** Database
+* Container links are defined
+* Compose will spin up all your containers in a single command
+
+docker-compose.yml:
+```
+javaclient:
+  build: .
+  command: java HelloWorld
+  links:
+   - redis
+redis:
+  image: redis
+```
+
+```
+docker-compose up
+docker-compose up -d
+```
+
+## Traditional style monolithic architecture vs Micro service architecure
+
+### Advantages of Micro service architecure
+
+* Each service can be develped and upgraded independently
+* Easier for developers to understand
+** Only have to focus on their service
+* If one service goes down, the application should still run, albeit with reduced functions
+* Application is easier to troubleshoot
+* The whole application does not have to be committed to one technology stack
