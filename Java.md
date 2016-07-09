@@ -9,3 +9,13 @@ A list of covered topics:
 ./gradlew
 ./gradlew clean build
 ```
+
+# Configuration
+
+## Adding self-signed certificate to JVM keystore
+
+```sh
+echo -n | openssl s_client -connect example.com:443 | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /tmp/examplecert.crt
+openssl x509 -in /tmp/examplecert.crt -text
+sudo keytool -import -trustcacerts -keystore /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security/cacerts -storepass changeit -noprompt -alias mycert -file /tmp/examplecert.crt
+```
