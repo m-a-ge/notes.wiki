@@ -8,6 +8,7 @@
 5. [Windows Tips and Tricks](https://github.com/m-a-ge/notes/wiki/Windows---Tips-and-Tricks)
 6. [JavaScript](https://github.com/m-a-ge/notes/wiki/JavaScript)
   * [node.js](https://github.com/m-a-ge/notes/wiki/node.js)
+  * [jQuery](https://github.com/m-a-ge/notes/wiki/jQuery)
 7. [Penetration Testing](https://github.com/m-a-ge/notes/wiki/Penetration-Testing)
 8. [Cloud Infrastructure Technologies](https://github.com/m-a-ge/notes/wiki/Cloud-Infrastructure-Technologies)
   * [Virtualization](https://github.com/m-a-ge/notes/wiki/Virtualization)
