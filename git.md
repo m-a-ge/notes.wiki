@@ -142,6 +142,16 @@ Our steps:
 * Then we will re-order the commits back to how they were previously with `git rebase -i`
 * Finally, we will move master to this updated part of the tree to finish the level
 
+## Creating a new repository and adding a remote one
+
+```sh
+echo "# ru-latinina" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git remote add origin https://github.com/m-a-ge/ru-latinina.git
+git push -u origin master
+```
 
 # Settings
 
