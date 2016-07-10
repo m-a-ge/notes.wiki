@@ -18,6 +18,7 @@
 10. [Sublime Text](https://github.com/m-a-ge/notes/wiki/Sublime-Text)
 11. [Git](https://github.com/m-a-ge/notes/wiki/git)
 12. [PowerShell](https://github.com/m-a-ge/notes/wiki/PowerShell)
+13. [QA and Software Testing](https://github.com/m-a-ge/notes/wiki/QA-and-Software-Testing)
 
 How-Tos:
 * Ubuntu
