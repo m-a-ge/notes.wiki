@@ -38,6 +38,7 @@ By default, Python source files are treated as encoded in UTF-8. In that encodin
 It is also possible to specify a different encoding for source files. In order to do this, put one more special comment line right after the #! line to define the source file encoding:
 ```python
 # -*- coding: encoding -*-
+# -*- coding: utf-8 -*-
 ```
 
 # Syntax Overview
