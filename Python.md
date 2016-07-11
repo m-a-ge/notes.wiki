@@ -1,4 +1,4 @@
-# Key features of the language
+## Key features of the language
 
 * interpreted (speeds up development);
 * object-oriented (full support with operators overloading);
@@ -8,7 +8,27 @@
 * Python is extensible: you can link Python programs to libraries that may only be available in binary form or you can link the Python interpreter into an application written in C and use it as an extension or command language for that application;
 * available on all major platforms, installed by default (usually) on Unix systems.
 
-# The Python Interpreter
+## History 
+
+Python was developed by Guido van Rossum in the late eighties and early nineties at the National Research Institute for Mathematics and Computer Science in the Netherlands.
+
+Python is copyrighted. Like Perl, Python source code is now available under the GNU General Public License (GPL).
+
+Python is now maintained by a core development team at the institute, although Guido van Rossum still holds a vital role in directing its progress.
+
+## Installation
+
+### Python Environment Variables
+Here are important environment variables, which can be recognized by Python:
+
+Variable | Description
+-------- | -----------
+`PYTHONPATH` | It has a role similar to `PATH`. This variable tells the Python interpreter where to locate the module files imported into a program. It should include the Python source library directory and the directories containing Python source code. `PYTHONPATH` is sometimes preset by the Python installer.
+`PYTHONSTARTUP` | It contains the path of an initialization file containing Python source code. It is executed every time you start the interpreter. It is named as `.pythonrc.py` in Unix and it contains commands that load utilities or modify `PYTHONPATH`.
+`PYTHONCASEOK` | It is used in Windows to instruct Python to find the first case-insensitive match in an import statement. Set this variable to any value to activate it.
+`PYTHONHOME` | It is an alternative module search path. It is usually embedded in the `PYTHONSTARTUP` or `PYTHONPATH` directories to make switching module libraries easy.
+
+## The Python Interpreter
 
 ### Unix
 The Python interpreter is usually installed as `/usr/local/bin/python3.5`, but there are other possible places (depends on system`s configuration), `/usr/local/python` for example. 
@@ -48,7 +68,7 @@ It is also possible to specify a different encoding for source files. In order t
 
 ## Expressions
 
-### Numbers
+### Arithmetic Operators
 
 | Expression | Description | Example |
 |:---:|---|:---:|
@@ -74,6 +94,18 @@ It is also possible to specify a different encoding for source files. In order t
 | `\n \r \t` etc | special characters | `print('C:\some\name') # \n - new line` |
 | `r''` |  raw strings (special characters are ignored) | `print(r'C:\some\name')` |
 | `len()` | the built-in function `len()` returns the length of a string | `len(str)` |
+
+## Comparison Operators
+These operators compare the values on either sides of them and decide the relation among them. They are also called Relational operators.
+
+Operator | Description | Example
+-------- | ----------- | -------
+`==` | If the values of two operands are equal, then the condition becomes true. | `(a == b)` is not true.
+`!=` | If values of two operands are not equal, then condition becomes true. | `(a!= b)` is true.
+`>` | If the value of left operand is greater than the value of right operand, then condition becomes true. | `(a > b)` is not true.
+`<` | If the value of left operand is less than the value of right operand, then condition becomes true. | `(a < b)` is true.
+`>=` | If the value of left operand is greater than or equal to the value of right operand, then condition becomes true. | `(a >= b)` is not true.
+`<=` | If the value of left operand is less than or equal to the value of right operand, then condition becomes true. | `(a <= b)` is true.
 
 ## Control Flow Statements
 
@@ -173,18 +205,44 @@ def initlog(*args):
 
 # Variables and Types
 
+The data stored in memory can be of many types. Python has five standard data types:
+
+* Numbers
+* String
+* List
+* Tuple
+* Dictionary
+
+You can also delete the reference to an object or variable using `del`:
+```python
+del var1[,var2[,var3[....,varN]]]]
+```
+
 ## Numbers
 Python supports two types of numbers - integers and floating point numbers. (It also supports complex numbers as well as complex numbers.
 The integer numbers (e.g. 2, 4, 20) have type `int`, the ones with a fractional part (e.g. 5.0, 1.6) have type `float`.
 
 In addition to `int` and `float`, Python supports other types of numbers, such as `Decimal` and `Fraction`. Python also has built-in support for `complex numbers`, and uses the `j` or `J` suffix to indicate the imaginary part (e.g. `3+5j`).
 
+Here are some examples of numbers:
+
+int | float | complex
+--- | ----- | -------
+10 | 0.0 | 3.14j
+100 | 15.20 | 45.j
+-786 | -21.9 | 9.322e-36j
+080 | 32.3+e18 | .876j
+-0490 | -90. | -.6545+0J
+-0x260 | -32.54e100 | 3e+26J
+0x69 | 70.2-E12 | 4.53e-7j
+
+A complex number consists of an ordered pair of real floating-point numbers denoted by `x + yj`, where x and y are the real numbers and j is the imaginary unit.
+
 ```python
 myint = 7
 
 myfloat = 7.0
 myfloat = float(7)
-
 ```
 
 ## Strings
@@ -197,6 +255,14 @@ mystring = 'hello'
 mystring = "hello"
 
 mystring = "Don't worry about apostrophes"
+
+str = 'Hello World!'
+print (str)          # Prints complete string
+print (str[0])       # Prints first character of the string
+print (str[2:5])     # Prints characters starting from 3rd to 5th
+print (str[2:])      # Prints string starting from 3rd character
+print (str * 2)      # Prints string two times
+print (str + "TEST") # Prints concatenated string
 ```
 
 # Data Structures
@@ -214,6 +280,15 @@ squares = [1, 4, 9, 16, 25]
 squares[0]  # indexing returns the item
 squares[-1]
 squares[-3:]  # slicing returns a new list [9, 16, 25]
+
+list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]
+tinylist = [123, 'john']
+print (list)          # Prints complete list
+print (list[0])       # Prints first element of the list
+print (list[1:3])     # Prints elements starting from 2nd till 3rd 
+print (list[2:])      # Prints elements starting from 3rd element
+print (tinylist * 2)  # Prints list two times
+print (list + tinylist) # Prints concatenated lists
 ```
 
 All slice operations return a new list containing the requested elements. This means that the following slice returns a new (shallow) copy of the list:
@@ -236,8 +311,81 @@ letters = ['a', 'b', 'c', 'd']
 len(letters) # == 4
 ```
 
+## Tuples
+Tuples are `immutable`
+
+A tuple is another sequence data type that is similar to the list. 
+The main differences between lists and tuples are: Lists are enclosed in brackets ( `[ ]` ) and their elements and size can be changed, while tuples are enclosed in parentheses ( `( )` ) and cannot be updated. 
+
+Tuples can be thought of as **read-only** lists.
+
+```python
+#!/usr/bin/python3
+
+tuple = ( 'abcd', 786 , 2.23, 'john', 70.2  )
+tinytuple = (123, 'john')
+
+print (tuple)           # Prints complete tuple
+print (tuple[0])        # Prints first element of the tuple
+print (tuple[1:3])      # Prints elements starting from 2nd till 3rd 
+print (tuple[2:])       # Prints elements starting from 3rd element
+print (tinytuple * 2)   # Prints tuple two times
+print (tuple + tinytuple) # Prints concatenated tuple
+```
+
+## Dictionary
+
+Python's dictionaries are kind of hash table type. They work like associative arrays or hashes found in Perl and consist of key-value pairs. A dictionary key can be almost any Python type, but are usually numbers or strings. Values, on the other hand, can be any arbitrary Python object.
+
+Dictionaries are enclosed by curly braces (`{ }`) and values can be assigned and accessed using square braces (`[]`). 
+
+```python
+#!/usr/bin/python3
+
+dict = {}
+dict['one'] = "This is one"
+dict[2]     = "This is two"
+
+tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
+
+
+print (dict['one'])       # Prints value for 'one' key
+print (dict[2])           # Prints value for 2 key
+print (tinydict)          # Prints complete dictionary
+print (tinydict.keys())   # Prints all the keys
+print (tinydict.values()) # Prints all the values
+```
+
+Dictionaries have no concept of order among elements. It is incorrect to say that the elements are "out of order"; they are simply unordered.
+
+## Data Type Conversion
+
+Sometimes, you may need to perform conversions between the built-in types. To convert between types, you simply use the type name as a function.
+
+There are several built-in functions to perform conversion from one data type to another. These functions return a new object representing the converted value.
+
+Function | Description
+-------- | -----------
+`int(x [,base])` | Converts x to an integer. base specifies the base if x is a string.
+`float(x)` | Converts x to a floating-point number.
+`complex(real [,imag])` | Creates a complex number.
+`str(x)` | Converts object x to a string representation.
+`repr(x)` | Converts object x to an expression string.
+`eval(str)` | Evaluates a string and returns an object.
+`tuple(s)` | Converts s to a tuple.
+`list(s)` | Converts s to a list.
+`set(s)` | Converts s to a set.
+`dict(d)` | Creates a dictionary. d must be a sequence of (key,value) tuples.
+`frozenset(s)` | Converts s to a frozen set.
+`chr(x)` | Converts an integer to a character.
+`unichr(x)` | Converts an integer to a Unicode character.
+`ord(x)` | Converts a single character to its integer value.
+`hex(x)` | Converts an integer to a hexadecimal string.
+`oct(x)` | Converts an integer to an octal string.
+
 ## References
 
 1. [The Python Tutorial](https://docs.python.org/3.5/tutorial/)
 2. [The Python Standard Library](https://docs.python.org/3.5/library/index.html#library-index)
 3. [The Python Language Reference](https://docs.python.org/3.5/reference/index.html#reference-index)
+4. [tutorialspoint.com/python3](http://www.tutorialspoint.com/python3/)
