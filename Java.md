@@ -1,6 +1,23 @@
-This is a place to store different Java-related notes
+Topics:
 
-A list of covered topics:
+1. [Java Overview](https://github.com/m-a-ge/notes/wiki/Java-Overview)
+2. [Java Versions](https://github.com/m-a-ge/notes/wiki/Java-Versions)
+3. [Programming in Java: Basic Concepts](https://github.com/m-a-ge/notes/wiki/Programming-in-Java:-Basic-Concepts)
+4. [Basics of OOP in Java](https://github.com/m-a-ge/notes/wiki/Basics-of-OOP-in-Java)
+5. [Basics of Java Syntax](https://github.com/m-a-ge/notes/wiki/Basics-of-Java-Syntax)
+6. [Handling Exceptions in Java](https://github.com/m-a-ge/notes/wiki/Handling-Exceptions-in-Java)
+7. [Java IO Libraries](https://github.com/m-a-ge/notes/wiki/Java-IO-Libraries)
+8. [Java Style Guidelines](https://github.com/m-a-ge/notes/wiki/Java-Style-Guidelines)
+9. [Primitive data types in Java](https://github.com/m-a-ge/notes/wiki/Primitive-data-types-in-Java)
+10. [Reference types in Java](https://github.com/m-a-ge/notes/wiki/Reference-types-in-Java)
+11. [Type Conversion in Java](https://github.com/m-a-ge/notes/wiki/Type-Conversion-in-Java)
+12. [How To Develop A Class in Java](https://github.com/m-a-ge/notes/wiki/How-To-Develop-A-Class-in-Java)
+13. [Java library](https://github.com/m-a-ge/notes/wiki/Java-library-(the-API))
+
+Code Review:
+* [Java Code Review](https://github.com/m-a-ge/notes/wiki/Java-Code-Review)
+
+Practical examples:
 * [RegExps in Java](https://github.com/m-a-ge/notes/wiki/RegExp-in-Java)
 
 # Build automation Software for Java
