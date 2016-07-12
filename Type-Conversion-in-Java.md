@@ -31,7 +31,7 @@ float floatFromLargeDouble = (float) largeDouble; // Infinity
 
 ## Automatic type conversion
 
-![automatic_type_convertion.png](./img/automatic_type_convertion.png)
+![automatic_type_convertion.png](http://i.imgur.com/PQDzEQm.png)
 
 ```java
 double doubleValue = 1d + 1f;
