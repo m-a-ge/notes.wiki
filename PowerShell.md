@@ -1,4 +1,9 @@
-# PowerShell in a Nutshell
+## Execution Policy
+
+Sometimes in order to be able to run certain commandlets you have to change execution policy using the following command:
+```PowerShell
+Set-ExecutionPolicy RemoteSigned
+```
 
 ## Commandlets [(1)][1]
 
