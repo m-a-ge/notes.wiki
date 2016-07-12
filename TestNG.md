@@ -30,5 +30,56 @@ TestNG exposes its API which makes it easy to add custom functionalities or exte
 * Better reporting
 * Open API
 
+## testng.xml
+
+`testng.xml` is a configuration file for TestNG. It is used to define test suites and tests in TestNG. It is also used to pass parameters to test methods.
+
+```xml
+<suite name="First Suite" verbose="1" >
+  <test name="First Test" >
+    <classes>
+       <class name="test.FirstTest" />
+    </classes>
+  </test>
+</suite>
+```
+
+Run TestNG suite from CLI:
+
+```sh
+java -cp "/opt/testng-6.8.jar:bin" org.testng.TestNG testng.xml
+```
+
+Run TestNG suite from CLI using Maven:
+Add the following to the maven-surfire-plugin in `pom.xml`:
+
+```xml
+<suiteXmlFiles>
+    <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+</suiteXmlFiles>
+```
+Example:
+```xml
+<build>
+ <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.12</version>
+    <configuration>
+      <suiteXmlFiles>
+        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+      </suiteXmlFiles>
+    </configuration>
+  </plugin>
+</build>
+```
+
+Run with:
+```sh
+mvn clean install test -DsuiteXmlFile=testngSuite.xml
+```
+
+
 ## References
 
+* [TestNg Beginner's Guide](https://www.safaribooksonline.com/library/view/testng-beginners-guide/9781782166009/)
