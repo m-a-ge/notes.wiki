@@ -87,7 +87,7 @@ Unpack the archive:
 jar xf hw.jar
 ```
 
-## Anatomy of a class [[1]][1]
+## Anatomy of a class [(1)][1]
 
 Execution of the program in JVM starts from a specially-written method:
 
