@@ -103,6 +103,30 @@ Execution of the program in JVM starts from a specially-written method:
 
 When you run your program, you're really running a class
 
+In the Java programming language, every application must contain a main method whose signature is:
+
+```java
+public static void main(String[] args)
+```
+
+The modifiers `public` and `static` can be written in either order (`public static` or `static public`), but the convention is to use public static as shown above. You can name the argument anything you want, but most programmers choose "`args`" or "`argv`".
+
+The `main` method is similar to the `main` function in C and C++; it's the entry point for your application and will subsequently invoke all the other methods required by your program.
+
+The `main` method accepts a single argument: an array of elements of type `String`.
+```java
+public static void main(String[] args)
+```
+This `array` is the mechanism through which the runtime system passes information to your application. For example:
+```sh
+java MyApp arg1 arg2
+```
+Each string in the array is called a command-line argument. Command-line arguments let users affect the operation of the application without recompiling it. For example, a sorting program might allow the user to specify that the data be sorted in descending order with this command-line argument:
+```
+-descending
+```
+The "Hello World!" application ignores its command-line arguments, but you should be aware of the fact that such arguments do exist.
+
 ## Basic Syntax
 
 ### Statements
@@ -141,6 +165,7 @@ System.out.print("this line runs no matter what");
 ## References
 1. [Head First Java, 2nd Edition][1]
 2. [Java Programming Basics by Simon Roberts][2]
+3. [Lesson: A Closer Look at the "Hello World!" Application](https://docs.oracle.com/javase/tutorial/getStarted/application/index.html)
 
 [1]: http://shop.oreilly.com/product/9780596009205.do
 [2]: https://www.safaribooksonline.com/library/view/java-programming-basics/9780133975154/
