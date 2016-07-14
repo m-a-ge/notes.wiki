@@ -48,11 +48,31 @@ JVM collects runtime information to make better decisions about how to execute c
 
 The standard that describes how a properly functioning JVM must behave is called **`JVM Specification`**
 
+### Java SE HotSpot at a Glance Technology
+
+Because the Java VM is available on many different operating systems, the same `.class` files are capable of running on Microsoft Windows, the Solaris™ Operating System (Solaris OS), Linux, or Mac OS. Some virtual machines, such as [the Java SE HotSpot at a Glance](http://www.oracle.com/technetwork/java/javase/tech/index-jsp-136373.html), perform additional steps at runtime to give your application a performance boost. This includes various tasks such as finding performance bottlenecks and recompiling (to native code) frequently used sections of code.
+
+![](http://i.imgur.com/l7neopr.gif)
+
+### The Java Platform
+
+The Java platform has two components:
+
+* The Java Virtual Machine (JVM)
+* The Java Application Programming Interface (API)
+
+The API is a large collection of ready-made software components that provide many useful capabilities. It is grouped into libraries of related classes and interfaces; these libraries are known as **packages**.
+
+The API and Java Virtual Machine insulate the program from the underlying hardware:
+
+![](http://i.imgur.com/9cEn3oM.gif)
+
+As a platform-independent environment, the Java platform can be a bit slower than native code. However, advances in compiler and virtual machine technologies are bringing performance close to that of native code without threatening portability.
+
 ### The Lifecycle of a Java Program
 
 This is how Java code is compiled and loaded:
 ![Java Program Lifecycle](http://i.imgur.com/AdjaIek.png)
-
 
 ## Java Libraries and Documentation
 
@@ -71,9 +91,8 @@ namespace is similar to a family name
 
 Full name of a class is `<package>.<class_name>` (fully qualified name).
 
-
-
 ## References
 - [Java in a Nutshell, 6th Edition][1]
+- [The Java™ Tutorials: About the Java Technology](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)
 
 [1]: http://shop.oreilly.com/product/0636920030775.do (Java in a Nutshell, 6th Edition)
