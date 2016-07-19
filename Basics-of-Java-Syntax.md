@@ -224,6 +224,7 @@ The following table illustrates different kinds of Java statements. [(2)][2]
 
 ![java-array.png](http://i.imgur.com/9Ynqp2m.png)
 
+An array is a container object that holds a fixed number of values of a single type. The length of an array is established when the array is created. After creation, its length is fixed.
 
 Once we create an array, its size is fixed. A program can refer to the length of an array a[] with the code a.length. Java does automatic bounds checking—if you access an array with an illegal index your program will terminate with an `ArrayIndexOutOfBoundsException`.
 
