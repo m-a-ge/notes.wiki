@@ -398,6 +398,12 @@ One of the reasons for doing this is that sometimes you write a module (a `.py` 
 
 More details: http://ibiblio.org/g2swap/byteofpython/read/module-name.html
 
+## Installing `pip` for different versions of Python
+
+1. Go to https://pip.pypa.io/en/latest/installing/ and download `get-pip.py`
+2. Execute `get-pip.py` using target interpreter
+3. Install required packages using the following command `python3.5 -m pip install pytz`
+
 ## References
 
 1. [The Python Tutorial](https://docs.python.org/3.5/tutorial/)
