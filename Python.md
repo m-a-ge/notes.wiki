@@ -1,7 +1,8 @@
 TO DO:
+* finish https://www.safaribooksonline.com/library/view/the-hitchhikers-guide/9781491933213/
 * https://engineering.instagram.com/web-service-efficiency-at-instagram-with-python-4976d078e366?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.q05ew7fr6
 
-## Key features of the language
+Key features of the language
 
 * interpreted (speeds up development);
 * object-oriented (full support with operators overloading);
@@ -11,7 +12,13 @@ TO DO:
 * Python is extensible: you can link Python programs to libraries that may only be available in binary form or you can link the Python interpreter into an application written in C and use it as an extension or command language for that application;
 * available on all major platforms, installed by default (usually) on Unix systems.
 
-## History 
+# Useful links
+
+* [Interactive Python](http://interactivepython.org/)
+* [CodeSkulptor](http://www.codeskulptor.org/)
+* [Can I use Python 3?](https://caniusepython3.com/)
+
+# History 
 
 Python was developed by Guido van Rossum in the late eighties and early nineties at the National Research Institute for Mathematics and Computer Science in the Netherlands.
 
@@ -19,9 +26,8 @@ Python is copyrighted. Like Perl, Python source code is now available under the 
 
 Python is now maintained by a core development team at the institute, although Guido van Rossum still holds a vital role in directing its progress.
 
-## Installation
-
-### Python Environment Variables
+# Installation
+## Python Environment Variables
 Here are important environment variables, which can be recognized by Python:
 
 Variable | Description
@@ -31,7 +37,56 @@ Variable | Description
 `PYTHONCASEOK` | It is used in Windows to instruct Python to find the first case-insensitive match in an import statement. Set this variable to any value to activate it.
 `PYTHONHOME` | It is an alternative module search path. It is usually embedded in the `PYTHONSTARTUP` or `PYTHONPATH` directories to make switching module libraries easy.
 
-## The Python Interpreter
+# The Python Interpreter
+
+## Implementations
+When people speak of Python they often mean not just the language but also the CPython implementation. Python is actually a specification for a language that can be implemented in many different ways.
+
+The different implementations may be for compatibility with other libraries, or maybe for a little speed. Here’s a quick rundown on the most popular implementations:
+
+### CPython
+CPython is the reference implementation of Python, written in C. It compiles Python code to intermediate bytecode which is then interpreted by a virtual machine. CPython provides the highest level of compatibility with Python packages and C extension modules.
+
+If you are writing open-source Python code and want to reach the widest possible audience, use CPython. To use packages which rely on C extensions to function, CPython is your only implementation option.
+
+All versions of the Python language are implemented in C because CPython is the reference implementation.
+
+### PyPy
+PyPy is a Python interpreter implemented in a restricted statically-typed subset of the Python language called RPython. The interpreter features a just-in-time compiler and supports multiple back-ends, such as C, CIL (Common Intermediate Language), and JVM (Java Virtual Machine) bytecode.
+
+PyPy aims for maximum compatibility with the reference CPython implementation while improving performance.
+
+If you are looking to increase performance of your Python code, it’s worth giving PyPy a try. On a suite of benchmarks, it’s currently over 5 times faster than CPython
+
+PyPy supports Python 2.7. PyPy3, released in beta, targets Python 3.
+
+### Jython
+Jython is a Python interpreter implementation that compiles Python code to Java bytecode which is then executed by the JVM. Additionally, it is able to import and use any Java class like a Python module.
+
+If you need to interface with an existing Java codebase or have other reasons to need to write Python code for the JVM, Jython is the best choice.
+
+Jython currently supports up to Python 2.7.
+
+### IronPython
+IronPython is an implementation of Python for the .NET framework. It can use both Python and .NET framework libraries, and can also expose Python code to other languages in the .NET framework.
+
+Python Tools for Visual Studio integrates IronPython directly into the Visual Studio development environment, making it an ideal choice for Windows developers.
+
+IronPython supports Python2.7.
+
+### PythonNet
+Python for .NET is a package which provides near seamless integration of a natively installed Python installation with the .NET CLR (Common Language Runtime). This is the inverse approach to that taken by IronPython, meaning PythonNet and IronPython complement rather than compete with each other.
+
+In conjunction with Mono, PythonNet enables native Python installations on non-Windows operating systems, such as OS X and Linux, to operate within the .NET framework. It can be run in addition to IronPython without conflict.
+
+PythonNet supports from Python 2.3 up to Python 2.7.
+
+### Skulpt
+Skulpt is a javascript implementation of Python. It has not ported all of the CPython standard library; they have math, random, turtle, image, unittest, and parts of time, urllib, DOM, and re. It is intended for use in teaching. There is also a way to add your own modules.
+
+Notable examples of its use are [Interactive Python](http://interactivepython.org/) and [CodeSkulptor](http://www.codeskulptor.org/).
+
+Skulpt supports most of Python 2.7 and Python 3.3.
 
 ### Unix
 The Python interpreter is usually installed as `/usr/local/bin/python3.5`, but there are other possible places (depends on system`s configuration), `/usr/local/python` for example. 
@@ -413,3 +468,4 @@ More details: http://ibiblio.org/g2swap/byteofpython/read/module-name.html
 2. [The Python Standard Library](https://docs.python.org/3.5/library/index.html#library-index)
 3. [The Python Language Reference](https://docs.python.org/3.5/reference/index.html#reference-index)
 4. [tutorialspoint.com/python3](http://www.tutorialspoint.com/python3/)
+5. [The Hitchhiker's Guide to Python](https://www.safaribooksonline.com/library/view/the-hitchhikers-guide/9781491933213/)
