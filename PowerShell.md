@@ -1,3 +1,10 @@
+TO DO:
+* review and add new information from http://ss64.com/ps/syntax-arrays.html
+* review and add new information from http://ss64.com/ps/syntax-functions.html
+* review and add new information from http://ss64.com/ps/syntax-args.html
+* review and add new information from http://stackoverflow.com/documentation/powershell/topics
+
+
 ## Execution Policy
 
 Sometimes in order to be able to run certain commandlets you have to change execution policy using the following command:
