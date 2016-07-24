@@ -1,3 +1,6 @@
+TO DO:
+* https://engineering.instagram.com/web-service-efficiency-at-instagram-with-python-4976d078e366?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.q05ew7fr6
+
 ## Key features of the language
 
 * interpreted (speeds up development);
