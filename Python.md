@@ -1,6 +1,7 @@
 TO DO:
 * finish https://www.safaribooksonline.com/library/view/the-hitchhikers-guide/9781491933213/
 * https://engineering.instagram.com/web-service-efficiency-at-instagram-with-python-4976d078e366?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.q05ew7fr6
+* http://visualgit.readthedocs.io/en/latest/pages/naming_convention.html
 
 Key features of the language
 
