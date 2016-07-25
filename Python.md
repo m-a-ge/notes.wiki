@@ -2,6 +2,15 @@ TO DO:
 * finish https://www.safaribooksonline.com/library/view/the-hitchhikers-guide/9781491933213/
 * https://engineering.instagram.com/web-service-efficiency-at-instagram-with-python-4976d078e366?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.q05ew7fr6
 * http://visualgit.readthedocs.io/en/latest/pages/naming_convention.html
+* add additional info about operations on Numbers from http://www.tutorialspoint.com/python3/python_numbers.htm
+* add missing info from http://www.tutorialspoint.com/python3/python_strings.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_lists.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_tuples.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_dictionary.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_date_time.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_functions.htm
+* ! add missing info from http://www.tutorialspoint.com/python3/python_functions.htm
+* add missing info from http://www.tutorialspoint.com/python3/python_modules.htm
 
 Key features of the language
 
