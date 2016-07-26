@@ -157,6 +157,69 @@ The most of your work in Windows PowerShell will be done by writing and running 
 
 Windows PowerShell scripts have `.ps1` extension
 
+### Defining Parameters for functions
+
+You’ll often write a script or function that needs to accept some kind of input.
+
+```PowerShell
+Param(
+  [string]$computerName,
+  [string]$filePath
+)
+```
+
+Keep in mind that each parameter is its own entity, and it’s separated from the next parameter by a comma. You don’t have to use the `[Parameter()]` decorator on every parameter (Only use it on the ones where you need to declare something, such as the parameter being mandatory, accepting pipeline input, being in a certain position and so on).
+
+Run help `Get-Help about_Functions_Advanced_Parameters` in Windows PowerShell for more information on other attributes you can declare that way.
+
+Writing functions and scripts that accept input only via parameters is a best practice. It makes them more self-contained, easier to document and more consistent with the way the rest of the shell works.
+
+If I put this into a script named Get-Something.ps1, I’d use the parameters like this:
+```sh
+./Get-Something –computerName SERVER1 –filePath C:\Whatever
+```
+I could also truncate the parameter names. This lets me type fewer characters and they still work:
+```sh
+./Get-Something –comp SERVER1 –file C:\Whatever
+```
+I could even omit the names entirely. Windows PowerShell will automatically and positionally accept values. Here I need to be careful to provide values in the same order in which the parameters are listed in my file:
+```sh
+./Get-Something SERVER1 C:\Whatever
+```
+Of course, by using parameter names, the command becomes a bit easier for a person to figure out. I then get the luxury of putting the parameters in any order I want:
+```sh
+./Get-Something –filePath C:\Whatever –computerName SERVER1
+```
+
+#### Mandatory Params
+Windows PowerShell also provides a more complex way of declaring parameters. This more full-fledged syntax lets you define parameters as mandatory, specify a position (if you don’t do so, then the parameter can only be used by name) and more. This expanded syntax is also legal in both scripts and functions:
+```PowerShell
+[CmdletBinding()]
+Param(
+  [Parameter(Mandatory=$True,Position=1)]
+   [string]$computerName,
+	
+   [Parameter(Mandatory=$True)]
+   [string]$filePath
+)
+```
+Again, you can run all that together on a single line, but breaking it down makes it a bit easier to read. I’ve given both of my parameters a [Parameter()] decorator, and defined them both as mandatory.
+
+#### `[CmdletBinding()]` directive
+There are some other advantages to using the `[CmdletBinding()]` directive. For one, it ensures my script or function will have all the Windows PowerShell common parameters, including –Verbose and –Debug. Now, I can use Write-Verbose and Write-Debug within my script or function, and their output will be suppressed automatically.
+
+Run the script or function with `–Verbose` or `–Debug`, and `Write-Verbose` or `Write-Debug` (respectively) are magically activated. That’s a great way to produce step-by-step progress information (`Write-Verbose`) or add debugging breakpoints (`Write-Debug`) in your scripts.
+
+#### Multiple values in parameters
+Declaring parameter as `[string[]]` would let you accept an entire collection of values. You’d then enumerate this using a `Foreach` loop, so you could work with one value at a time.
+
+#### `[switch]` Parameter
+Another neat parameter type is `[switch]`:
+```PowerShell
+Param([switch]$DoSomething)
+```
+Now, I can run my script or function with NO `–DoSomething` parameter and internally the `$DoSomething` variable will be `$False`. If I run the script with the `–DoSomething` parameter, `$DoSomething` gets set to `$True`. There’s no need to pass a value to the parameter. Windows PowerShell sets it to `$True` if you simply include it. This is how switch parameters operate, such as the `–recurse` parameter of `Get-ChildItem`.
+
 ### Help information
 
 It's always a good idea to put help information in your scripts. It can be accessed by `get-help YourScript.ps1`. Here is how you can add it
@@ -293,6 +356,7 @@ Set-ExecutionPolicy -ExecutionPolicy AllSigned
 3. [Geek School: Learning How to Use Objects in PowerShell][3]
 4. [Geek School: Learning Formatting, Filtering and Comparing in PowerShell][4]
 5. [Geek School: Learning PowerShell Variables, Input and Output][5]
+6. [Windows PowerShell: Defining Parameters][6]
 
 
 [1]: https://msdn.microsoft.com/en-us/library/ms714395(v=vs.85).aspx
@@ -300,3 +364,4 @@ Set-ExecutionPolicy -ExecutionPolicy AllSigned
 [3]: http://www.howtogeek.com/138121/geek-school-learning-powershell-objects/
 [4]: http://www.howtogeek.com/138324/geek-school-learning-formatting-filtering-and-comparing-in-powershell/
 [5]: http://www.howtogeek.com/141099/geek-school-learning-powershell-variables-input-and-output/
+[6]: https://technet.microsoft.com/en-us/magazine/jj554301.aspx
