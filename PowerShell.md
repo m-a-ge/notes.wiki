@@ -3,6 +3,7 @@ TO DO:
 * review and add new information from http://ss64.com/ps/syntax-functions.html
 * review and add new information from http://ss64.com/ps/syntax-args.html
 * review and add new information from http://stackoverflow.com/documentation/powershell/topics
+* https://social.technet.microsoft.com/wiki/contents/articles/7703.powershell-running-executables.aspx
 
 
 ## Execution Policy
