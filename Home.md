@@ -7,6 +7,12 @@ Use navigation menu on the right or table below to open respective page
 | --- | --- | --- | --- |
 
 
+## EPIC tasks
+
+* Java
+* Design Patterns
+* Grovy + Grails
+
 ## Books, video courses or tutorials currently in Progress:
 
 1. Java
