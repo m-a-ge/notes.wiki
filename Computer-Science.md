@@ -25,7 +25,7 @@ Example 3. Linear feedback shift register
 * 6 bits to represent each symbol
 * ASCII (8 bits - 256 symbols) and Unicode (16 bits - 65 536+ symbols) methods are similar
 
-![](http://imgur.com/fXyiDmW)
+![](http://imgur.com/fXyiDmW.png)
 
 ### Encryption with a one-time pad
 
