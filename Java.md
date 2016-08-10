@@ -44,3 +44,17 @@ echo -n | openssl s_client -connect example.com:443 | sed -ne '/-BEGIN CERTIFICA
 openssl x509 -in /tmp/examplecert.crt -text
 sudo keytool -import -trustcacerts -keystore /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security/cacerts -storepass changeit -noprompt -alias mycert -file /tmp/examplecert.crt
 ```
+
+## Notes
+
+Find out about dependencies for compiled classes:
+```
+javap ClassName
+```
+
+Execute compiled Groovy classes:
+```
+java -cp $GROOVY_HOME/embeddable/groovy-all-2.4.7.jar:. class_name # unix
+or
+java -cp %GROOVY_HOME%\embeddable\groovy-all-2.4.7.jar:. class_name # windows
+```
