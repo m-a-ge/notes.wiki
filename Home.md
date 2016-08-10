@@ -9,9 +9,11 @@ Use navigation menu on the right or table below to open respective page
 
 ## EPIC tasks
 
-* Java
-* Design Patterns
-* Grovy + Grails
+* Java - https://docs.oracle.com/javase/tutorial/index.html
+* Design Patterns - http://stackoverflow.com/documentation/design-patterns/topics
+* [Groovy](https://github.com/m-a-ge/notes/wiki/Groovy) + [Grails](https://github.com/m-a-ge/notes/wiki/Grails)
+* [Computer Science](https://github.com/m-a-ge/notes/wiki/Computer-Science) | [video course](https://www.safaribooksonline.com/library/view/computer-science/9780134465951/) and [book](https://www.safaribooksonline.com/library/view/computer-science-an/9780134076461/)
+* Algorithms 
 
 ## Books, video courses or tutorials currently in Progress:
 
