@@ -19,4 +19,18 @@ You can also use _Groovy enVironment Manager_ (UNIX)
 
 ## Ways to run Groovy code
 
-You can compile it with `groovyc` compiler or you can also run scripts without compiling
+You can compile it with `groovyc` compiler or you can also run scripts without compiling in `groovysh`
+
+## "Hello, World!" in Groovy
+
+```groovy
+void sayHello(String name) {
+  println "Hello, ${name}!"
+}
+
+sayHello('Dolly')
+```
+
+```groovy
+groovy -e "println InetAddress.localHost"
+```
