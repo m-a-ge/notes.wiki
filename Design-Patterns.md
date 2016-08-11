@@ -194,3 +194,4 @@ Game=Ludo
 ## References
 
 * [Singleton](http://stackoverflow.com/documentation/design-patterns/2179/singleton#t=201608110544122884273)
+* [Factory](http://stackoverflow.com/documentation/design-patterns/1375/factory#t=20160811062415835665)
