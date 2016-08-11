@@ -1,5 +1,6 @@
 TO DO:
 * read https://en.wikipedia.org/wiki/Design_Patterns
+* http://stackoverflow.com/documentation/java/1964/design-patterns#t=201608110627081010862
 
 # Singleton
 
