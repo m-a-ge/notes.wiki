@@ -69,3 +69,7 @@ The diagramm panel
 An analysis function
 ### Machine
 The transform processing engine
+
+## References
+
+* https://www.lynda.com/Linux-tutorials/Introduction-Kali-Linux/455715-2.html
