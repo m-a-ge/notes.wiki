@@ -41,3 +41,31 @@ Operator | Purpose
 * Kali Linux
 * https://sourceforge.net/projects/metasploitable/ (L: msfadmin and P: msfadmin)
 * Microsoft Windows VMs - https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/
+
+# Frameworks
+
+Immunity created its canvas framework and core security technologies created core impact. Another framework, Metasploit was created by HD Moore in 2003 using Pearl and in 2007, was completely rewritten in Groovy. It was purchased in 2009 by Rapid 7 and has been enhanced with express and pro versions.
+
+# Kali Linux
+
+Command | Comment
+------- | -------
+`apt-get clean && apt-get update && apt-get upgrade -y && apt-get dist-upgrade -y` | update your system
+`lsb_release -a`<br/>`cat /etc/*{release,version}` | check the release of the OS
+
+
+## Information Gathering
+
+Tool | Purpose 
+---- | -------
+`dmitry` | port scanning, dns information
+`dnsenum` | dns info - subdomains etc
+
+## Maltego
+
+### Graph
+The diagramm panel
+### Transform
+An analysis function
+### Machine
+The transform processing engine
