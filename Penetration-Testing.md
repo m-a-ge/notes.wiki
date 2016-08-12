@@ -35,3 +35,9 @@ Operator | Purpose
 `ext:pdf` | returns only documents with specified extension
 `-keyword` | exclude search specified search term from results
 `"your keywords"` | search for specific set of keywords
+
+# Tools
+
+* Kali Linux
+* https://sourceforge.net/projects/metasploitable/ (L: msfadmin and P: msfadmin)
+* Microsoft Windows VMs - https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/
