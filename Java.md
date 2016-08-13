@@ -23,6 +23,15 @@ Code Review:
 Practical examples:
 * [RegExps in Java](https://github.com/m-a-ge/notes/wiki/RegExp-in-Java)
 
+
+# Other Non-Java Languages on the JVM
+
+* Groovy<br/>Most mature and easiest for Java developers to learn
+* Scala<br/>Statically typed with immutables; a good transitional language from OOP to functional programming
+* Clojure<br/>Lisp on the JVM; pure functional language with immutables
+* JRuby<br/>Compiles Ruby
+* Jython<br/>Compiles Python
+
 # Build automation Software for Java
 
 - Ant - `build.xml`
