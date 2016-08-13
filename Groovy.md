@@ -1,12 +1,3 @@
-
-## Other Non-Java Languages on the JVM
-
-* Groovy<br/>Most mature and easiest for Java developers to learn
-* Scala<br/>Statically typed with immutables; a good transitional language from OOP to functional programming
-* Clojure<br/>Lisp on the JVM; pure functional language with immutables
-* JRuby<br/>Compiles Ruby
-* Jython<br/>Compiles Python
-
 ## Installing Groovy
 
 **Prerequisite**: JDK should be already installed
@@ -46,6 +37,32 @@ groovy.util.*
 ```
 Groovy classes therefore have far fewer import statements than Java classes. 
 
+### Operator Overloading
+In Java, the only overloaded operator is `+`, which means addition for numerical values and concatenation for strings.
+
+**In Groovy, all operators invoke methods**. 
+The complete list of operators is given on http://groovy.codehaus.org/Operator+Overloading. Here is an abbreviated version.
+
+_Table with Operators and Corresponding Methods_
+
+Operator | Method call
+-------- | -----------
+`a + b` | `a.plus(b)`
+`a - b` | `a.minus(b)`
+`a * b` | `a.multiply(b)`
+`a / b` | `a.div(b)`
+`a % b` | `a.mod(b)`
+`a ** b` | `a.power(b)`
+`a++` | `a.next()`
+`a--` | `a.previous()`
+`a[b]` | `a.getAt(b)`
+`a[b] = c` | `a.putAt(b, c) a == b a.equals(b) or a.compareTo(b) == 0`
+
+While overloading operators in regular Groovy programs is not that common, it’s used throughout the standard libraries.
+
+For example, the `java.lang.Number` class is the superclass of all the wrapper classes as well as `java.math.BigInteger` and `java.math.BigDecimal`. The Groovy JDK adds plus, minus, and others to `Number`, which allows the operators to be used with all of its subclasses.
+
+
 ### assert
 Java has an `assert` keyword that is rarely used and turned off by default.
 
@@ -84,7 +101,6 @@ assert x.getClass() == String
 ```
 In [Grails](https://github.com/m-a-ge/notes/wiki/Grails), properties in domain classes — which are mapped to database tables — require actual data types. The `def` keyword is often used as the return type on controller methods, however.
 
-
 ### Numbers
 Groovy uses the same numeric types as Java, **but there are no primitives in Groovy**. Instead, Groovy uses the wrapper classes (like `Integer`, `Double`, and `Boolean`) for **any primitive values**.
 
@@ -105,6 +121,75 @@ _Floating-point values_
 ```
 
 Unlike Java, division is done at `BigDecimal` levels even if both arguments are integers. If you want integer division, use the `intdiv` method in `java.lang.Number`.
+
+### Strings and Groovy Strings
+Groovy has two types of strings, **single- and double-quoted**:
+* Single-quoted strings are instances of `java.lang.String`.
+* Double-quoted strings are Groovy strings and allow interpolation:
+```groovy
+def s = 'this is a string' 
+assert s.getClass() == String
+
+s = "this uses double-quotes but is still a String" 
+assert s.getClass() == String
+
+s = "this string uses interpolation: ${1 + 1}" 
+assert s == 'this string uses interpolation: 2'
+assert s instanceof GString
+```
+
+The `${…}` notation inside a double-quoted string evaluates its contents as a Groovy expression and invokes `toString` on the result.
+If you are evaluating a variable only, you can leave out the braces.
+```groovy
+String first = 'Graeme'
+String last = 'Rocher' 
+assert "$first $last" == 'Graeme Rocher'
+```
+
+Groovy also supports multiline strings. Three single quotes are regular multiline strings.
+```groovy
+def picard = '''
+Oh the vaccuum outside is endless 
+Unforgiving, cold, and friendless 
+But still we must boldly go 
+Make it so, make it so, make it so!
+'''
+This string has five lines, because the first line starts with a carriage return.
+
+Three double-quotes are multiline Groovy strings.
+
+```groovy
+def saying = """
+There are ${Integer.toBinaryString(2)} kinds of people in the world
+Those who know binary, and those who don't
+"""
+Multiline strings are helpful in many situations, but they are particularly useful when executing SQL statements.
+
+Finally, Groovy supports what are called _slashy_ strings, which are delimited by forward slashes.
+
+__Slashy strings for regular expressions__
+```groovy
+def zip = /\d{5}(-\d{4})?/
+assert '12345' ==~ zip
+assert '12345-1234' ==~
+zip assert '12345 12345-1234 1234'.findAll(zip) ==
+     ['12345', '12345-1234']
+```
+**Slashy strings do not require you to use double backslashes inside regular expressions**. Here the `\d` pattern represents a decimal digit. The pattern `\W` means any non-word character (i.e., other than `[azA-Z0-9_]`).
+```groovy
+def testString = 'Flee to me, remote elf!'.toLowerCase().replaceAll(/\W/,'')
+assert testString == 'fleetomeremoteelf'
+assert testString == testString.reverse() // test string is a palindrome
+```
+
+The `==~` operator checks for an exact match and returns the `boolean` true or false.<br/>
+The `=~` operator returns an instance of `java.util.regex.Matcher`.
+
+Using a tilde on a slashy string turns it into an instance of `java.util.regex.Pattern`, as in
+```groovy
+assert ~/abcd/ instanceof java.util.regex.Pattern
+```
+A more detailed discussion of regular expressions in Groovy can be found at http://groovy.codehaus.org/Regular+Expressions.
 
 
 ## Ways to run Groovy code
