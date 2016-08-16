@@ -4,10 +4,11 @@ Commands | Comments
 `git branch -d the_local_branch` | remove local branch
 `git push origin :the_remote_branch` | remove remote branch
 `git fetch -p` |  after fetching, remove any remote-tracking branches which no longer exist on the remote
-## committing code
 `git branch` | show a list of branches
 `git branch -a` | show all branches, including remote ones
 
+
+## committing code
 ```sh
 git commit -m 'Short summary of your changes`
 ```
