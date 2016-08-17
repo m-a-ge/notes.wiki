@@ -54,6 +54,14 @@ Command | Comment
 `lsb_release -a`<br/>`cat /etc/*{release,version}` | check the release of the OS
 
 
+## wordlists
+```sh
+cd /usr/share/wordlists
+gunzip rockyou.txt.gz
+ls
+cat rockyou.txt | less
+```
+
 ## Information Gathering Tools
 
 Tool | Purpose 
