@@ -54,12 +54,39 @@ Command | Comment
 `lsb_release -a`<br/>`cat /etc/*{release,version}` | check the release of the OS
 
 
-## Information Gathering
+## Information Gathering Tools
 
 Tool | Purpose 
 ---- | -------
 `dmitry` | port scanning, dns information
 `dnsenum` | dns info - subdomains etc
+
+## Vulnerability Analysis Tools
+Tool | Purpose
+---- | -------
+`nikto` | finds vulnerabilities on a webserver 
+
+### OpenVAS
+Open-source vulnerability scanner
+
+It isn't installed by default in Kali, but we can install it manually:
+```sh
+apt-get update && apt-get install -y openvas
+openvas-setup # downloading vulnerabilities database from the Internet
+openvasmd --user=admin --new-password=admin
+openvas-nvt-sync # keep openvas updated
+openvas-start # connect to https://127.0.0.1:9392/
+```
+
+## Web Application Analysis Tools
+Tool | Purpose
+---- | -------
+
+### vega
+```sh
+apt-get update && apt-get install -y vega
+vega
+```
 
 ## Maltego
 
