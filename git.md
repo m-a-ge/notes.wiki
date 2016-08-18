@@ -7,7 +7,17 @@ Commands | Comments
 `git branch` | show a list of branches
 `git branch -a` | show all branches, including remote ones
 `git remote -v` | show all remote repositories with respective links
+`git log` | shows history of commits
 
+
+## commit messages best practices
+* short single-line summary (less than 50 characters)
+* optionally followed by a blank line and a more complete description
+* keep each line line less than 72 characters
+* write commit messages in present tense, not past tense
+* bullet points are usually asterisks or hyphens
+* can add "ticket tracking numbers" from bugs or support requests
+* can develop shorthand for your organization 
 
 ## committing code
 ```sh
