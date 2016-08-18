@@ -8,11 +8,17 @@ lsb_release -a # Ubuntu specific version information
 uname -a
 ```
 
-### Network
-
+## Network
+### Donwload files with `cURL`
+```bash
+curl -OL example.com/code.zip
+# -O -> save file using the same name as on the server
+# -L -> follow redirects
+```
 ```bash
 netstat -tlpn | grep mysql
 ```
+
 
 --------
 ```bash
