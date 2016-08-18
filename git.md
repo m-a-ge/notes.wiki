@@ -6,6 +6,7 @@ Commands | Comments
 `git fetch -p` |  after fetching, remove any remote-tracking branches which no longer exist on the remote
 `git branch` | show a list of branches
 `git branch -a` | show all branches, including remote ones
+`git remote -v` | show all remote repositories with respective links
 
 
 ## committing code
