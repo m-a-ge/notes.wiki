@@ -1,3 +1,10 @@
+# Installing Plugins
+[Package Control](https://packagecontrol.io/) - Sublime Text package manager
+
+Search for "Package Control: Install Package" by invoking `ctrl+shift+P`
+
+Popular Plugins - https://packagecontrol.io/browse/popular
+
 ## Spell-Check in Sublime Text
 
 ![spell-check in action](http://i.imgur.com/Fa8OZSA.png)
