@@ -13,6 +13,8 @@ Commands | Comments
 `git rm file_name.ext` | remove file from working directory
 `git mv file_name.ext new_file_name.ext` | renaming file
 `git mv file_name.ext directory/file_name.ext` | move file __file_name.ext__ to sub-directory called __directory__
+`git remote show origin` | shows information about remote repository
+`git ls-remote --heads origin` | shows SHA-1 hashes for HEAD pointers of remote branches
 
 
 ## commit messages best practices
