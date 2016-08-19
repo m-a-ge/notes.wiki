@@ -7,24 +7,33 @@ Commands | Comments
 `git branch` | show a list of branches
 `git branch -a` | show all branches, including remote ones
 `git remote -v` | show all remote repositories with respective links
-`git log` | shows history of commits
-`git diff` | see changes for files in working directory
-`git diff --staged`<br/>`git diff --cached` | see changes for staged files
-`git rm file_name.ext` | remove file from working directory
-`git mv file_name.ext new_file_name.ext` | renaming file
-`git mv file_name.ext directory/file_name.ext` | move file __file_name.ext__ to sub-directory called __directory__
-`git remote show origin` | shows information about remote repository
-`git ls-remote --heads origin` | shows SHA-1 hashes for HEAD pointers of remote branches
 
+# config
+## system
+```sh
+git config --system
+/etc/gitconfig # Unix
+Program Files\Git\etc\gitconfig # Windows
+```
+## user
+```sh
+git config --global
+~/.gitconfig # Unix
+$HOME\.gitconfig
+```
+## Project
+```sh
+my_project/.git/config
+```
 
-## commit messages best practices
-* short single-line summary (less than 50 characters)
-* optionally followed by a blank line and a more complete description
-* keep each line line less than 72 characters
-* write commit messages in present tense, not past tense
-* bullet points are usually asterisks or hyphens
-* can add "ticket tracking numbers" from bugs or support requests
-* can develop shorthand for your organization 
+### examples
+```sh
+git config --global user.name "Ilya Khadykin"
+git config --global user.email "name@domain.com"
+git config --global core.editor "subl"
+git config --global color.ui true
+git config --list
+```
 
 ## committing code
 ```sh
