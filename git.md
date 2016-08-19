@@ -8,6 +8,11 @@ Commands | Comments
 `git branch -a` | show all branches, including remote ones
 `git remote -v` | show all remote repositories with respective links
 `git log` | shows history of commits
+`git diff` | see changes for files in working directory
+`git diff --staged`<br/>`git diff --cached` | see changes for staged files
+`git rm file_name.ext` | remove file from working directory
+`git mv file_name.ext new_file_name.ext` | renaming file
+`git mv file_name.ext directory/file_name.ext` | move file __file_name.ext__ to sub-directory called __directory__
 
 
 ## commit messages best practices
