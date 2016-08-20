@@ -53,15 +53,6 @@ Command | Comment
 `apt-get clean && apt-get update && apt-get upgrade -y && apt-get dist-upgrade -y` | update your system
 `lsb_release -a`<br/>`cat /etc/*{release,version}` | check the release of the OS
 
-
-## wordlists
-```sh
-cd /usr/share/wordlists
-gunzip rockyou.txt.gz
-ls
-cat rockyou.txt | less
-```
-
 ## Information Gathering Tools
 
 Tool | Purpose 
@@ -89,11 +80,36 @@ openvas-start # connect to https://127.0.0.1:9392/
 ## Web Application Analysis Tools
 Tool | Purpose
 ---- | -------
+nikto | test web application for known issues
 
 ### vega
 ```sh
 apt-get update && apt-get install -y vega
 vega
+```
+
+## Password attacks
+Tool | Purpose
+---- | -------
+`crunch` | generate wordlists
+`rsmangler` | read a simple dictionary file and provide a new one with wide range of permutations
+`cewl` | custom wordlist generator, used for extracting words from a website to create a dictionary for password cracking
+`ls /usr/share/wce` | Windows Credential Editor
+`john` | John the Ripper
+
+
+### wordlists
+```sh
+cd /usr/share/wordlists
+gunzip rockyou.txt.gz
+ls
+cat rockyou.txt | less
+```
+
+Generating wordlist:
+```sh
+crunch 10 10 -t password%%
+crunch 6 6 -t dave@@ -o dave.txt # -o -> output file
 ```
 
 ## Maltego
@@ -104,6 +120,13 @@ The diagramm panel
 An analysis function
 ### Machine
 The transform processing engine
+
+# Attacks
+
+## Pass the hash
+
+## Rainbow table attacks
+
 
 ## References
 
