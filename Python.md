@@ -426,6 +426,15 @@ print (tinydict.values()) # Prints all the values
 
 Dictionaries have no concept of order among elements. It is incorrect to say that the elements are "out of order"; they are simply unordered.
 
+## Functions
+```python
+def test_func(*args):
+    i = 0
+    for arg in args:
+        print("Argument #" + str(i) + " = " + str(arg))
+        i += 1
+```
+
 ## Data Type Conversion
 
 Sometimes, you may need to perform conversions between the built-in types. To convert between types, you simply use the type name as a function.
