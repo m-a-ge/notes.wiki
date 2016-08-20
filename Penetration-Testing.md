@@ -123,10 +123,22 @@ The transform processing engine
 
 # Attacks
 
+## Methods of Payload Delivery
+* Phishing
+* Malicious websites
+* USB sticks
+* Access to credentials
+* Software flaws
+
 ## Pass the hash
 
 ## Rainbow table attacks
 
+
+
+# Stuxnet | W32.Stuxnet
+June 2012 - Virus Blockader discovered Rootkit.Timephider which was renamed to W32.Stuxnet after some time.
+It targeted industrial plant equipment. Code targeted only certain equipment configurations
 
 ## References
 
