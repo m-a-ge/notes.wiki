@@ -193,6 +193,11 @@ else:
 
 An `if ... elif ... elif ...` sequence is a substitute for the `switch` or `case` statements found in other languages.
 
+### conditional statement
+```python
+conditional_statement = "true" if (5 > 4) else "false"
+```
+
 ### `while` loop
 
 ```python
@@ -215,6 +220,13 @@ If you need to modify the sequence you are iterating over while inside the loop 
 for w in words[:]:  # Loop over a slice copy of the entire list.
     if len(w) > 6:
         words.insert(0, w)
+```
+
+#### `enumerate()` function
+```python
+    days = ["Mon", "Tue", "Wen", "Thu", "Fri", "Sat", "Sun"]
+    for i, d in enumerate(days):
+        print(i, d)
 ```
 
 #### The `range()` Function
@@ -433,6 +445,24 @@ def test_func(*args):
     for arg in args:
         print("Argument #" + str(i) + " = " + str(arg))
         i += 1
+```
+
+## Classes
+```python
+class TestClass():
+    def method1(self):
+        print("method1 in TestClass")
+
+    def method2(self):
+        print("method2 in TestClass")
+
+
+class AnotherClass(TestClass):
+    def method1(self):  # Overrides method from TestClass
+        print("method1 in AnotherClass")
+
+    def method2(self):  # Overrides method from TestClass
+        print("method2 in AnotherClass")
 ```
 
 ## Data Type Conversion
