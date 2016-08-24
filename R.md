@@ -6,6 +6,11 @@ Style guide: [Google's R Style Guide](https://google.github.io/styleguide/Rguide
 
 ## Syntax
 ### Operators
+operator | comment
+-------- | -------
+`<-` | assignment
+`1:10` |
+
 ```r
 x <- 1:5 # assignment operator
 y <- c(5,6,7,8,9,10)
@@ -19,4 +24,14 @@ y <- c(5,6,7,8,9,10)
 ### Functions
 ```r
 print("Hello World!")
+```
+function | result
+-------- | ------
+`x <- c(1,2,3,4)` | concatenate elements 
+`ls()` | list objects
+`str(test.csv) | show structure of an object
+
+## Read CSV file
+```r
+test.csv <- read.csv("C:\\Users\\ikhadykin\\Desktop\\test.csv", header = TRUE, sep = ",") # Windows
 ```
