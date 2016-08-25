@@ -40,3 +40,12 @@ test.csv <- read.csv("C:\\Users\\ikhadykin\\Desktop\\test.csv", header = TRUE, s
 Package | Comment
 ------- | -------
 [twitter/AnomalyDetection](https://github.com/twitter/AnomalyDetection) | AnomalyDetection R package to detect anomalies which is robust, from a statistical standpoint, in the presence of seasonality and an underlying trend
+
+### devtools and proxy settings
+```r
+require(httr)
+set_config(
+  use_proxy(url="18.91.12.23", port=8080, username="user",password="password")
+)
+```
+One can also add this to .Rprofile for consistency
