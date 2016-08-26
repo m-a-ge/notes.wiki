@@ -511,6 +511,43 @@ More details: http://ibiblio.org/g2swap/byteofpython/read/module-name.html
 2. Execute `get-pip.py` using target interpreter
 3. Install required packages using the following command `python3.5 -m pip install pytz`
 
+# Modules
+module | comment
+------ | -------
+[jira](https://pypi.python.org/pypi/jira/) | Python module for interacting with JIRA; docs - https://pythonhosted.org/jira/
+
+### `jira`
+```python
+from jira import JIRA
+
+def create_issue_in_jira(
+        jira_base_url,
+        username, password,
+        project='SNEIMTSANDBOX',
+        summary='',
+        issue_type='Task',
+        assignee=None):
+    jira = JIRA(
+        options={
+            'server': jira_base_url
+        },
+        basic_auth=(
+            username,
+            password
+        )
+    )
+
+    new_issue = jira.create_issue(
+        project=project,
+        summary='Test: JIRA issue created using API',
+        description='Look into this one',
+        issuetype={'name': issue_type},
+        assignee={'name': assignee}
+    )
+
+create_issue_in_jira('https://jira.example.com', 'ilya.khadykin', 'password')
+```
+
 ## References
 
 1. [The Python Tutorial](https://docs.python.org/3.5/tutorial/)
