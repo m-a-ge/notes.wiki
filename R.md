@@ -1,3 +1,6 @@
+TO DO:
+* https://www.datacamp.com/community/tutorials/tutorial-on-loops-in-r#gs.M1O0yx0
+
 Features:
 * operators have contextual behaviour;
 * most of operations on vectors (arrays) doesn't require writing loops;
@@ -37,6 +40,20 @@ function | result
 ## Read CSV file
 ```r
 test.csv <- read.csv("C:\\Users\\ikhadykin\\Desktop\\test.csv", header = TRUE, sep = ",") # Windows
+d <- read.csv("C:\\Users\\Ilya\\Documents\\R\\subset_rockstar_playercount_xboxonemp_metrics.csv", header = T, sep = ";")
+```
+
+### Data type conversions
+#### Convert data from R's factor to string in a data frame
+```r
+# convert data from R's factor to string in a data frame
+f <- sapply(d, is.factor)
+d[f] <- lapply(d[f], as.character)
+```
+#### Converting character (string) to timestamp data format (R friendly)
+```r
+# converting string to timestamp data format (R friendly)
+for (i in 1:length(d$metric_datetime[i])) d$metric_datetime <- strptime(d$metric_datetime[i], "%Y-%m-%d %H.%M.%OS")
 ```
 
 # Packages
@@ -53,6 +70,15 @@ set_config(
 )
 ```
 One can also add this to .Rprofile for consistency
+
+# Examples
+```r
+# converting string to timestamp data format (R friendly)
+for (i in 1:length(d$metric_datetime[i])) d$metric_datetime <- strptime(d$metric_datetime[i], "%Y-%m-%d %H.%M.%OS")
+
+# reordering columns in a data frame
+d <- d[c("metric_datetime", "metric_value")]
+```
 
 ## Rtools
 https://cran.r-project.org/bin/windows/Rtools/
