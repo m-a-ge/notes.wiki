@@ -36,7 +36,7 @@ object databases:
 
 ## Popular NoSQL dbs
 ### [CouchDB](https://github.com/m-a-ge/notes/wiki/CouchDB)
-Document db
+Document db written in Erlang
 
 ### MongoDB
 Document db which uses JavaScript
@@ -52,8 +52,64 @@ Notes:
   * each partion will have a subset of the records
   * shards are created based on key you choose (allows you customize how MongoDB partions the db)
 
-#### structure and querying
+#### structure and querying in MongoDB
 * structure: database/collection/record
 * JavaScript-based querying somewhat similar to SQL
 * still has schema-free structure
 * can define MapReduce functions
+
+### Cassandra
+Originally developed by Facebook
+
+Notes:
+* querying not over HTTP
+* native driver for each language
+* **cross between key/value store and tabular database**
+* **available, partition-tolerant** db:
+  * you should always be able to read from and write to Cassandra
+  * hardware nodes can be added with no downtime
+  * consistency can be adjusted, although this will affect the availability
+
+#### structure and querying in Cassandra
+* each key maps to one or more columns
+* columns can be grouped into column families
+* Cassandra Query Language (CQL) is similar to SQL
+* CQL specifically designed for column groups and adjusted consistency 
+
+### Riak
+Document db written in Erlang
+
+Notes:
+* MapReduce functions can be written in Erlang as well as JavaScript
+* designed primarily to work on Mac and Linux
+* **available, partition-tolerant** db:
+  * you should always be able to read from and write to Riak
+  * hardware nodes can be added easily 
+
+#### structure and querying in Riak
+* structure: bucket/key/value
+* query syntax is the same as the Lucene full-text search engine
+* can define MapReduce function
+* key filters allow you to pick up records with keys matching certain criteria
+
+### Redis
+key/value store
+
+Notes:
+* querying not over HTTP
+* native drivers for each language
+* designed primarily to work on Mac and Linux (does not have Windows support)
+* master/slave replication
+* **consistent, partition-tolerant** db:
+  * each user should always get the same data back from Redis
+  * writing directly to a slave is possible, but violates consistency
+  * data replicated to multiple slaves
+
+#### structure and querying in Redis
+* queries primarily by key
+* specific values from hashes within records can be retrieved 
+* value does not have to be a string, unlike many key/value stores
+* lists, sets, and hashes of strings
+  * lists are lists of strings
+  * hashes are further key/value pairs
+  * sets are non-repeating values
