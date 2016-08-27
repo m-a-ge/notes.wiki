@@ -1,3 +1,6 @@
+TO DO:
+* look through wiki - https://wiki.apache.org/couchdb/
+
 Web interface (Futon user interface) is available by default: http://127.0.0.1:5984/_utils/
 
 `_id` hash is automatically generated and typically shouldn't be changed
