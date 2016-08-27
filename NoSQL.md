@@ -33,3 +33,27 @@ object databases:
 * tightly integrated with object oriented programming language used;
 * act as a persistence layer: store objects directly;
 * you can link objects directly through pointers
+
+## Popular NoSQL dbs
+### [CouchDB](https://github.com/m-a-ge/notes/wiki/CouchDB)
+Document db
+
+### MongoDB
+Document db which uses JavaScript
+
+Notes:
+* querying is not done over HTTP (in comparison with CouchDB)
+* native drivers for each language
+* does not support CouchDB-style views
+* only master/slave replication: only master copies can write data
+* **consistent, partition-tolerant** db
+  * all users always get the same data back from MongoDB
+  * documents are partitioned using sharding 
+  * each partion will have a subset of the records
+  * shards are created based on key you choose (allows you customize how MongoDB partions the db)
+
+#### structure and querying
+* structure: database/collection/record
+* JavaScript-based querying somewhat similar to SQL
+* still has schema-free structure
+* can define MapReduce functions
