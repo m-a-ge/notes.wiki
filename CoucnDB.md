@@ -21,9 +21,14 @@ function(doc) {
 
 View can be further sorted using HTTP GET `?key=""` param, for example`?key="Delivery"`
 
+### Binary files
+CouchDB can also serve binary files (images for example). You can add files to your documents using **attachments **feature.
+
 ## FAQ
 **Q**: Where to find actual files?<br/>
 **A**: They are stored in `var\lib\couchdb` in Windows:
 ```
 C:\Program Files (x86)\Apache Software Foundation\CouchDB\var\lib\couchdb # windows
 ```
+**Q**: How to secure your databases?<br/>
+**A**: You should create an admin user and change configuration option `require valid user` to true. After that you have to supply user an password for query data: `http://admin:admin@127.0.0.1:5984/restaurant/_all_docs`
