@@ -1,3 +1,7 @@
+TO DO:
+* http://datascience.stackexchange.com/questions/6547/open-source-anomaly-detection-in-python
+* https://anomaly.io/anomaly-detection-twitter-r/
+
 Anomaly is any deviation from normal pattern
 
 There are a lot of anomalies.
