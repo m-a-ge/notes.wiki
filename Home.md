@@ -15,6 +15,9 @@ Use navigation menu on the right or table below to open respective page
 * [Computer Science](https://github.com/m-a-ge/notes/wiki/Computer-Science) | [video course](https://www.safaribooksonline.com/library/view/computer-science/9780134465951/) and [book](https://www.safaribooksonline.com/library/view/computer-science-an/9780134076461/)
 * Algorithms 
 
+Read more about:
+* CAP theorem
+
 ## Books, video courses or tutorials currently in Progress:
 
 1. Java
