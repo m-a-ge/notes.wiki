@@ -22,6 +22,11 @@ Key features of the language
 * Python is extensible: you can link Python programs to libraries that may only be available in binary form or you can link the Python interpreter into an application written in C and use it as an extension or command language for that application;
 * available on all major platforms, installed by default (usually) on Unix systems.
 
+# PEPs: Python Enhancement Proposals 
+Index: https://www.python.org/dev/peps/
+* [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
+* [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
+
 # Useful links
 
 * [Interactive Python](http://interactivepython.org/)
