@@ -1,4 +1,5 @@
 TO DO:
+* __https://www.safaribooksonline.com/library/view/introducing-python/9781449361167/__
 * finish https://www.safaribooksonline.com/library/view/the-hitchhikers-guide/9781491933213/
 * https://engineering.instagram.com/web-service-efficiency-at-instagram-with-python-4976d078e366?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.q05ew7fr6
 * http://visualgit.readthedocs.io/en/latest/pages/naming_convention.html
@@ -659,6 +660,28 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
+
+## Sending HTTP request and working with JSON response
+```
+import json
+from urllib.request import urlopen
+url = "https://gdata.youtube.com/feeds/api/standardfeeds/top_rated?alt=json"
+response = urlopen(url)
+contents = response.read()
+text = contents.decode('utf8')
+data = json.loads(text)
+for video in data['feed']['entry'][0:6]:
+    print(video['title']['$t'])
+```
+or:
+```python
+import requests
+url = "https://gdata.youtube.com/feeds/api/standardfeeds/top_rated?alt=json"
+response = requests.get(url)
+data = response.json()
+for video in data['feed']['entry'][0:6]:
+    print(video['title']['$t'])
 ```
 
 ## References
