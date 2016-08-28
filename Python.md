@@ -548,6 +548,24 @@ def create_issue_in_jira(
 create_issue_in_jira('https://jira.example.com', 'ilya.khadykin', 'password')
 ```
 
+# Examples
+## How to check if a variable is a function:
+```python
+import types
+
+isinstance(f, (types.FunctionType, types.BuiltinFunctionType, functools.partial))
+
+In [1]: import types
+In [2]: types.FunctionType
+Out[2]: <type 'function'>
+In [3]: def f(): pass
+   ...:
+In [4]: isinstance(f, types.FunctionType)
+Out[4]: True
+In [5]: isinstance(lambda x : None, types.FunctionType)
+Out[5]: True
+```
+
 ## References
 
 1. [The Python Tutorial](https://docs.python.org/3.5/tutorial/)
