@@ -133,6 +133,19 @@ echo </key> >> client_name.ovpn
 ```
 
 # Running OpenVPN in Docker container | Hosted on DigitalOcean
+
+Note:
+To run on port 443 no special config file hacks are needed, just generate a proper config and user Docker to map the port.
+
+Configure it internally to use TCP:
+```sh
+$ docker run --volumes-from $OVPN_DATA --rm kylemanna/openvpn ovpn_genconfig -u tcp://VPN.SERVERNAME.COM
+```
+Tell Docker to map port 443/tcp on the host to port 1194 in the container at runtime:
+```
+$ docker run --volumes-from $OVPN_DATA -d -p 443:1194 --privileged kylemanna/openvpn
+```
+
 Based on https://www.digitalocean.com/community/tutorials/how-to-run-openvpn-in-a-docker-container-on-ubuntu-14-04
 ## Step 1 — Setting Up and Test Docker on a new server
 1.1 Creating a new Droplet in required region and adding the upstream Docker repository package signing key as well as Docker repository to the system list:
