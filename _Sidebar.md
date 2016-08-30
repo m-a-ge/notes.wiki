@@ -13,7 +13,7 @@
 8. [Cloud Infrastructure Technologies](https://github.com/m-a-ge/notes/wiki/Cloud-Infrastructure-Technologies)
   * [Virtualization](https://github.com/m-a-ge/notes/wiki/Virtualization)
     * [Vagrant](https://github.com/m-a-ge/notes/wiki/Vagrant)
-9. Linux
+9. [Linux](https://github.com/m-a-ge/notes/wiki/Linux)
   * [Shell Commands and Examples](https://github.com/m-a-ge/notes/wiki/Shell-Commands-and-Examples)
 10. [Sublime Text](https://github.com/m-a-ge/notes/wiki/Sublime-Text)
 11. [Git](https://github.com/m-a-ge/notes/wiki/git)
