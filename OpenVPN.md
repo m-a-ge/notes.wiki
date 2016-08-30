@@ -131,3 +131,83 @@ echo </key> >> client_name.ovpn
 > scp user@x.x.x.x:client_name/client_name.ovpn .
 > sudo openvpn client_name.ovpn 
 ```
+
+# Running OpenVPN in Docker container | Hosted on DigitalOcean
+Based on https://www.digitalocean.com/community/tutorials/how-to-run-openvpn-in-a-docker-container-on-ubuntu-14-04
+## Step 1 — Setting Up and Test Docker on a new server
+1.1 Creating a new Droplet in required region and adding the upstream Docker repository package signing key as well as Docker repository to the system list:
+```sh
+curl -L https://get.docker.com/gpg | sudo apt-key add -
+echo deb http://get.docker.io/ubuntu docker main | sudo tee /etc/apt/sources.list.d/docker.list
+```
+1.2 Updating package list and installing Docker:
+```sh
+sudo apt-get update && sudo apt-get install -y lxc-docker
+```
+1.3 Adding user to docker group and verifying it:
+```sh
+sudo usermod -aG docker ikhadykin
+logout
+id
+```
+1.4 Download a docker image which will be used later, it helps test docker
+```sh
+docker pull kylemanna/openvpn
+```
+## Step 2 — Setting Up the EasyRSA PKI Certificate Store
+2.1 Configure envrinment variable which will be used later:
+```sh
+OVPN_DATA="ovpn-data"
+```
+2.2 Creating an empty Docker volume container using `busybox` as a minimal Docker image:
+```sh
+docker run --name $OVPN_DATA -v /etc/openvpn busybox
+```
+2.3 Initializing the `$OVPN_DATA` container that will hold the configuration files and certificates, and replace `vpn.example.com` with your FQDN. The `vpn.example.com` value should be the fully-qualified domain name you use to communicate with the server. If it isn't set up yet you should do it now - https://www.digitalocean.com/community/tutorials/how-to-set-up-a-host-name-with-digitalocean
+```sh
+docker run --volumes-from $OVPN_DATA --rm kylemanna/openvpn ovpn_genconfig -u udp://vpn.example.com:1194
+```
+2.4 Generating the EasyRSA PKI certificate authority. Don't forget the PEM pass phrase!
+```sh
+docker run --volumes-from $OVPN_DATA --rm -it kylemanna/openvpn ovpn_initpki
+```
+## Step 3 — Launching the OpenVPN Server
+3.1 Creating Upstart script to add Docker to autostart of the system:
+```sh
+sudo nano /etc/init/docker-openvpn.conf
+```
+Contents to place in `/etc/init/docker-openvpn.conf`:
+```
+description "Docker container for OpenVPN server"
+start on filesystem and started docker
+stop on runlevel [!2345]
+respawn
+script
+  exec docker run --volumes-from ovpn-data --rm -p 1194:1194/udp --cap-add=NET_ADMIN kylemanna/openvpn
+end script
+```
+Starting Docker using the Upstart init mechanism:
+```sh
+sudo start docker-openvpn
+```
+Checking if a required docker image is running:
+```sh
+docker ps
+```
+Output should look like this:
+```
+ikhadykin@ubuntu-512mb-sfo2-01:~$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                    NAMES
+494e049ddc0c        kylemanna/openvpn   "ovpn_run"          38 seconds ago      Up 37 seconds       0.0.0.0:1194->1194/udp   dreamy_jones
+```
+## Step 4 — Generating Client Certificates and Config Files
+4.1 Creating client certificates (e.g., "home-laptop", "work-laptop", "nexus5", etc.). The easyrsa tool will prompt for the CA password. `CLIENTNAME` should be changed approprietly:
+```sh
+docker run --volumes-from $OVPN_DATA --rm -it kylemanna/openvpn easyrsa build-client-full CLIENTNAME nopass
+```
+4.2  Creating `.ovpn` file which contains certificates and a configuration for connection. `CLIENTNAME` should be changed accordingly:
+```sh
+docker run --volumes-from $OVPN_DATA --rm kylemanna/openvpn ovpn_getclient CLIENTNAME > CLIENTNAME.ovpn
+```
+The resulting `CLIENTNAME.ovpn` file contains the private keys and certificates necessary to connect to the VPN. __Keep these files secure and not lying around__. You'll need to securely transport the `*.ovpn` files to the clients that will use them. 
+## Step 5 — Setting Up OpenVPN Clients
