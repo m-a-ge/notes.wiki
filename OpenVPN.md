@@ -211,3 +211,10 @@ docker run --volumes-from $OVPN_DATA --rm kylemanna/openvpn ovpn_getclient CLIEN
 ```
 The resulting `CLIENTNAME.ovpn` file contains the private keys and certificates necessary to connect to the VPN. __Keep these files secure and not lying around__. You'll need to securely transport the `*.ovpn` files to the clients that will use them. 
 ## Step 5 — Setting Up OpenVPN Clients
+5.1 Setting OpenVPN client on Windows 10:
+5.1.1 Download and install OpenVPN client - https://openvpn.net/index.php/open-source/downloads.html
+5.1.2 Copy prepared `.ovpn` config file to `C:\Program Files\OpenVPN\config` (by default)
+5.2 You can now connect to the server by starting up OpenVPN and click connect in system tray.
+
+Step 6 — Verify Operation
+You can verify the setup by checking your IP, it should change on one that the server uses - https://whatismyipaddress.com/
