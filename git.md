@@ -26,6 +26,46 @@ Commands | Comments
 * can add "ticket tracking numbers" from bugs or support requests
 * can develop shorthand for your organization 
 
+## Syncing a fork
+The first solution with saving commit history - https://help.github.com/articles/syncing-a-fork/
+
+Another one:
+Source: http://stackoverflow.com/questions/7244321/how-do-i-update-a-github-forked-repository
+```bash
+# Add the remote, call it "upstream":
+
+git remote add upstream https://github.com/whoever/whatever.git
+
+# Fetch all the branches of that remote into remote-tracking branches,
+# such as upstream/master:
+
+git fetch upstream
+
+# Make sure that you're on your master branch:
+
+git checkout master
+
+# Rewrite your master branch so that any commits of yours that
+# aren't already in upstream/master are replayed on top of that
+# other branch:
+
+git rebase upstream/master
+
+# origin is a forked repo
+# update 
+git push -f origin master
+```
+"A lot of answers end up moving your fork one commit ahead of the parent repository. This answer summarizes the steps found here which will move your fork to the same commit as the parent."
+
+1. Change directory to your local repository.
+ * Switch to master branch if you are not `git checkout master`
+2. Add the parent as a remote repository, `git remote add upstream <repo-location>`
+3. Issue `git fetch upstream`
+4. Issue `git rebase upstream/master`
+ * At this stage you check that commits what will be merged by typing `git status`
+5. Issue git push origin master
+
+
 # config
 ## system
 ```sh
