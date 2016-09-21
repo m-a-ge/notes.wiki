@@ -15,6 +15,7 @@ Commands | Comments
 `git mv file_name.ext directory/file_name.ext` | move file __file_name.ext__ to sub-directory called __directory__
 `git remote show origin` | shows information about remote repository
 `git ls-remote --heads origin` | shows SHA-1 hashes for HEAD pointers of remote branches
+`git rm --cached` | stop tracking a file that is currently tracked
 
 
 ## commit messages best practices
