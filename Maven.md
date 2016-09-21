@@ -124,4 +124,25 @@ mvn -DmyVariable=someValue install
 
 ## References
 
+## Proxy settings
+You can configure proxy settings in `${MAVEN_HOME}\conf\settings.xml`
+```xml
+    <proxy>
+      <id>optional</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <username>proxyuser</username>
+      <password>proxypass</password>
+      <host>proxy.host.net</host>
+      <port>80</port>
+      <nonProxyHosts>local.net|some.host.com</nonProxyHosts>
+    </proxy>
+```
+
+## Local repository
+Local repository is stored in `${USER_HOME}/.m2/repository` (`~/.m2/repository`) by default
+
+## User defined settings
+`settings.xml` placed in `${USER_HOME}/.m2/` (`~/.m2/`)
+
 * https://www.safaribooksonline.com/library/view/learning-apache-maven/9781771373661/
