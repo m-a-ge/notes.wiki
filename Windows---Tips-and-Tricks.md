@@ -96,3 +96,13 @@ MsgBox, Browser Session is Cleaned.
 ```
 net user <userName> /domain | find "Group"
 ```
+
+### Enable IP Routing in Windows
+Credit: https://gist.github.com/mouseroot/5489960
+
+1. Open `regedit`
+2. Navigate to "`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\`"
+3. Change `IPEnableRouter` to 1
+4. Run `services`->**`Routing and Remote`**->`start`
+
+(reboot may be nessesary)
