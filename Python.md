@@ -181,6 +181,38 @@ Operator | Description | Example
 `>=` | If the value of left operand is greater than or equal to the value of right operand, then condition becomes true. | `(a >= b)` is not true.
 `<=` | If the value of left operand is less than or equal to the value of right operand, then condition becomes true. | `(a <= b)` is true.
 
+### `is` vs `==`
+`is` tests for identity, compares two objects by reference meaning that it check if two object are the same.
+`==` tests for equality, compares two objects by value.
+```python
+>>> a = [1, 2, 3]
+>>> b = a
+>>> b is a 
+True
+>>> b == a
+True
+>>> b = a[:]
+>>> b is a
+False
+>>> b == a
+True
+
+>>> 1000 is 10**3
+False
+>>> 1000 == 10**3
+True
+
+>>> "a" is "a"
+True
+>>> "aa" is "a" * 2
+True
+>>> x = "a"
+>>> "aa" is x * 2
+False
+>>> "aa" is intern(x*2)
+True
+```
+
 ## Control Flow Statements
 
 ### `if` statement
