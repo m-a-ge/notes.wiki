@@ -20,3 +20,8 @@ SBOK Framework
 * Implement
 * Review and Retrospect
 * Release
+
+
+## Scrum Workflow
+
+<img src="http://i.imgur.com/ka3tfDl.png"/>
