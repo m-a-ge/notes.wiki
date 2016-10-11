@@ -27,3 +27,4 @@ How-Tos:
   * [How to check if port is open](https://github.com/m-a-ge/notes/wiki/how-to-check-if-port-is-open)
   * [How to bypass corporate firewall with reverse ssh port forwarding](https://github.com/m-a-ge/notes/wiki/How-to-bypass-corporate-firewall-with-reverse-ssh-port-forwarding)
 * [How to get direct Google Drive download link](https://github.com/m-a-ge/notes/wiki/How-to-get-direct-Google-Drive-download-link)
+* [How to Restore USB Drive or SD Card Back to Full Capacity in Windows](https://github.com/m-a-ge/notes/wiki/How-to-Restore-USB-Drive-or-SD-Card-Back-to-Full-Capacity-in-Windows)
