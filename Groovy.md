@@ -8,6 +8,20 @@ And set `GROOVY_HOME` environment variable accordingly
 
 You can also use _Groovy enVironment Manager_ (UNIX)
 
+## Ways to run Groovy code
+
+You can compile it with `groovyc` compiler or you can also run scripts without compiling in `groovysh`
+
+## "Hello, World!" in Groovy
+
+```groovy
+void sayHello(String name) {
+  println "Hello, ${name}!"
+}
+
+sayHello('Dolly')
+```
+
 ## Tools
 
 * `groovyc` - compiler<br/>
@@ -191,19 +205,27 @@ assert ~/abcd/ instanceof java.util.regex.Pattern
 ```
 A more detailed discussion of regular expressions in Groovy can be found at http://groovy.codehaus.org/Regular+Expressions.
 
-
-## Ways to run Groovy code
-
-You can compile it with `groovyc` compiler or you can also run scripts without compiling in `groovysh`
-
-## "Hello, World!" in Groovy
-
+## Collections
+### Range
 ```groovy
-void sayHello(String name) {
-  println "Hello, ${name}!"
-}
+Range r = 1..10
+println(r)
+println r.from
+println r.to
+print r.contains(10)
+r = 1..<10
+println(r)
+```
 
-sayHello('Dolly')
+### List
+```groovy
+List nums = [3, 1, 4, 1, 5, 9, 2, 6, 5]
+println nums
+println nums.class.name
+nums -1 -5
+nums * 2
+nums + [3, 5]
+nums << 100
 ```
 
 ## References
