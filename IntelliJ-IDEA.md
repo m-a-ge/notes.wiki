@@ -1,7 +1,13 @@
 # Hotkeys
 Shortcut | Comment
 -------- | -------
-`Ctrl + G` | Navigate to specific line inside the editor
+`Ctrl + G` | navigate to specific line inside the editor
 `Ctrl + Shift + F8` | open Breakpoints dialog
 `Ctrl + F12` | show all methods and variables in a class
 `Ctrl + Shift + F` | Find in Path
+`Shift + Delete` | deletes the entire line (will 'cut' it to clipboard)
+`Ctrl + Alt + L` | to reformat and optimize imports
+`Ctrl + Shift + J` | to join lines (pull content of next line up to current line)
+
+# References
+* http://stackoverflow.com/questions/294167/what-are-the-most-useful-intellij-idea-keyboard-shortcuts
