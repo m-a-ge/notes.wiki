@@ -8,6 +8,8 @@ Shortcut | Comment
 `Shift + Delete` | deletes the entire line (will 'cut' it to clipboard)
 `Ctrl + Alt + L` | to reformat and optimize imports
 `Ctrl + Shift + J` | to join lines (pull content of next line up to current line)
+`Alt + 7` | shows code structure of a Class (the Structure tool) window
+`Ctrl + F12`| shows the Structure popup
 
 # References
 * http://stackoverflow.com/questions/294167/what-are-the-most-useful-intellij-idea-keyboard-shortcuts
