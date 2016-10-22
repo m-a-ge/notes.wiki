@@ -1,3 +1,5 @@
+TODO:
+* https://www.tutorialspoint.com/testng/testng_overview.htm
 
 TestNG, where NG stands for "next generation" is a test automation framework inspired by JUnit (in Java) and NUnit (in C#). It can be used for unit, functional, integration, and end-to-end testing. TestNG has gained a lot of popularity within a short time and is one of the most widely used testing frameworks among Java developers. It mainly uses Java annotations to configure and write test methods.
 
