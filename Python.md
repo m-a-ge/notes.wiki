@@ -12,6 +12,7 @@ TO DO:
 * ! add missing info from http://www.tutorialspoint.com/python3/python_functions.htm
 * ! add missing info from http://www.tutorialspoint.com/python3/python_functions.htm
 * add missing info from http://www.tutorialspoint.com/python3/python_modules.htm
+* http://www.python-course.eu/python3_course.php
 
 Key features of the language
 
