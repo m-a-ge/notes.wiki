@@ -1,3 +1,6 @@
+TODO:
+* https://www.tutorialspoint.com/maven/maven_build_life_cycle.htm
+
 * Build automation tool
 * Apache Software Foundation
 * Created in 2003
