@@ -110,6 +110,32 @@ Two key factors of identifiing a risk:
 * Review and Retrospect
 * Release
 
+Each process includes:
+* Inputs
+* Outputs
+* Tools
+
+![](http://imgur.com/6p6PtHZ.png)
+
+## Scrum Processes for Initiate Phase
+![](http://i.imgur.com/K9rMRFy.png)
+
+## Scrum Processes for Project Plan and Estimate Phase
+![](http://imgur.com/SuuLbZ5.png)
+
+## Scrum Processes for Implement Phase
+![](http://imgur.com/PhkaNGs.png)
+
+## Scrum Processes for Review and Retrospect Phase
+![](http://imgur.com/rADSH94.png)
+
+## Scrum Processes for Release Phase
+![](http://imgur.com/lEwZB9z.png)
+
 # Scrum Workflow
 
 <img src="http://i.imgur.com/ka3tfDl.png"/>
+
+
+## Reference 
+* Scrum Fundamentals Certified - http://www.scrumstudy.com/Scrum-Fundamentals-Certified.asp
