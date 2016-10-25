@@ -32,11 +32,12 @@ Scrum is methodology and project management framework. It includes:
 * __High Velocity__
 * __Innovative Environment__ with retrospective meetings
 
-## Scrum Roles
+# Scrum Roles
 There two categories of roles:
 * Core roles: individuals assigned Core roles are fully committed to the project (Product Owner, Scrum Master, Scrum Team)
 * Non-core roles: Stakeholder(s), Scrum Guidance Body, Vendors, Chief Product Owner, Chief Scrum Master
 
+## Core roles
 ### Product Owner
 * responsible for __achieving maximum business value__
 * articulates __customer requirements__
@@ -53,21 +54,62 @@ There two categories of roles:
 * responsible for understanding __Product Owner Specified requirements__
 * creating the project __deliverables__
 
+## Non-core roles
+### Stakeholder(s)
+Customers, users and sponsors
+Interact with Scrum Core Team
+Influence the project
+### Scrum guidance body (SGB)
+Group of experts, set of documetns (govorment regulations etc)
+Guides the work carried out by Product Owner, Scrum Master, Scrum Team
+### Vendors
+External individuals or internal organization
+### Chief Product Owner
+Coordinates work between multple Scrum Masters
+### Chief Scrum Master
+Coordinates Scrum related activities between teams
 
-## Scrum Aspects
+![Roles in Scrum](http://i.imgur.com/STp8guZ.png)
+
+# Scrum Aspects
 * Organization
 * Business Justification
 * Quality
 * Change
 * Risk
 
-## Scrum Processes Phases (Input, Output, Tools)
+## Organization
+See section about roles
+
+## Business Justification
+Business assessments. 
+Scrum attempts to start delivering results as early in the project as possible (value-driven delivery)
+
+## Quality
+Continuous improvement
+The *Prioritized Product Backlog* is simply never complete until the closure or termination of the project
+Work is complete in incremental fashion through *Sprints* with constant testing 
+
+## Change
+SCRUm welcomes change by using short iterative sprints. It enables customers (Stackholders) to regularly interact with Scrum Team members and view deliverables as they are ready and even change requirements if needed
+
+## Risk
+Managing risk must be done protectively
+Risk management should follow standardized steps to ensure risks are:
+* Identified
+* Evaluated
+* Proper course of action is determined upon and acted upon
+Two key factors of identifiing a risk:
+* the *probability* of each risk`s occurrence
+* the *possible impact* in the event of such occurrence 
+
+# Scrum Processes Phases (Input, Output, Tools)
 * Initiate
 * Plan and Estimate
 * Implement
 * Review and Retrospect
 * Release
 
-## Scrum Workflow
+# Scrum Workflow
 
 <img src="http://i.imgur.com/ka3tfDl.png"/>
