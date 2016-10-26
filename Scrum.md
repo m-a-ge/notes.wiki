@@ -136,6 +136,8 @@ Each process includes:
 
 <img src="http://i.imgur.com/ka3tfDl.png"/>
 
+# Scrum Vs Traditional Project Management
+![](http://imgur.com/nll1jQY.png)
 
 ## Reference 
 * Scrum Fundamentals Certified - http://www.scrumstudy.com/Scrum-Fundamentals-Certified.asp
