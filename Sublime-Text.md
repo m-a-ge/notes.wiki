@@ -1,4 +1,6 @@
 # Shortcuts
+Preferences > Key Bindings
+
 Shortcut | Purpose
 ---------| -------
 **Ctrl + w** | Close the file
