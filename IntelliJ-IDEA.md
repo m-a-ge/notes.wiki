@@ -19,5 +19,10 @@ Rules are defined in Settings fro `Code Style`
 
 Source: https://blog.jetbrains.com/idea/2012/10/arrange-your-code-automatically-with-intellij-idea-12/
 
+## Analyze code
+Menu: `Analyze > Inspect Code`
+
+You can configure level of inspection by `Analyze > Configure Current File Analysis`
+
 # References
 * http://stackoverflow.com/questions/294167/what-are-the-most-useful-intellij-idea-keyboard-shortcuts
