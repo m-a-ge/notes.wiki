@@ -11,5 +11,13 @@ Shortcut | Comment
 `Alt + 7` | shows code structure of a Class (the Structure tool) window
 `Ctrl + F12`| shows the Structure popup
 
+# Code 
+## Rearrange code
+Menu: `Code > Rearrange Code`
+
+Rules are defined in Settings fro `Code Style`
+
+Source: https://blog.jetbrains.com/idea/2012/10/arrange-your-code-automatically-with-intellij-idea-12/
+
 # References
 * http://stackoverflow.com/questions/294167/what-are-the-most-useful-intellij-idea-keyboard-shortcuts
