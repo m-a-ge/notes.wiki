@@ -24,7 +24,16 @@ Ctrl + h | Search and replace
 Ctrl + Shift + f | Find in the directory or in multiple files
 F4 | Move through results of the last search
 
-
+## Selection
+Shortcut | Purpose
+---------| -------
+`Alt + Shift + <-|->` | Select text by word
+`Ctr + D` | Select Word
+`Ctrl + L` | Select Line
+`Ctrl + Shift + a` | Select html tag
+`Ctrl + Shift + m` | Select everything in brackets
+`Ctrl + Shift + j` | Select by indentation 
+`Ctrl + Shift + Space` | Select by current scope
 
 
 # Installing Plugins
