@@ -19,6 +19,12 @@ curl -OL example.com/code.zip
 netstat -tlpn | grep mysql
 ```
 
+## Processes
+### Get executable by PID
+Copy the process id from `ps -e` command and then run the following:
+```bash
+ps x | grep <process-id>
+```
 
 --------
 ```bash
