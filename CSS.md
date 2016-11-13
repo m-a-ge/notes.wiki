@@ -2,6 +2,14 @@ CSS - Stands for "Cascading Style Sheets". A style sheet language for describing
 
 The W3C cheatsheet: https://www.w3.org/2009/cheatsheet/
 
+## Syntax
+### Comments
+```css
+/* those two symbols start my comment block
+ I can have more comment text here
+and the following two symbols end my comment */
+```
+
 ## Tools
 More tools: http://w3c.github.io/developers/tools/
 
