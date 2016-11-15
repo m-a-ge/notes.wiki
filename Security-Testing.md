@@ -20,3 +20,18 @@ Abuse cases can often be gleaned from sources of historical information such as:
 
 * [CERT](http://www.cert.org/) and [Bugtraq](http://www.securityfocus.com/), which contain security advisories and discussions about existing and new vulnerabilities.
 * Black-hat literature.
+
+
+## Input
+### Categorizing Dangerous Inputs
+Dangerous input can be categorized into the following groups:
+
+* Long strings and buffers
+* Format strings
+* Numeric boundaries
+* Scripts
+* Code
+* OS commands
+* "Control" characters
+* Error codes
+* Return values
