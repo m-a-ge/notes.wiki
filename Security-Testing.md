@@ -43,3 +43,11 @@ The Value of Automated Security Testing:
 * **Regression testing**. Automated security testing allows regression testing to be performed easily. During regression testing an application is tested for newly introduced bugs, usually by re-running previous tests and checking whether previously fixed faults have re-emerged.
 
 * **Efficiency**. Automated security tests are more efficient than manual testing. Automated tests are repeatable with no human intervention, as opposed to manual testing, which is far more time-consuming. Automation allows for more targeted manual testing as they disclose areas of potential weakness in various execution, trust, and I/O boundaries, which means the test engineer need not try to find all weaknesses manually, but can focus on key areas and provide feedback to threat modeling and other phases of SDL.
+
+## Quantifying the Risk
+To help quantify the risk, you have to ask the following:
+
+* Was the process which was established to prevent and detect security flaws fully implemented?
+* How many unmitigated vulnerabilities are currently extant?
+* Is additional testing necessary? 
+* What can we do to make this product safer?
