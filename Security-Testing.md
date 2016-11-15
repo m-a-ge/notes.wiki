@@ -14,3 +14,9 @@ The four main information sources for security testing are:
 * Error messages and outputs.
 * Abuse cases.
 * Knowledge of how the system is NOT supposed to work.
+
+## Abuse Cases as a Source of Information
+Abuse cases can often be gleaned from sources of historical information such as:
+
+* [CERT](http://www.cert.org/) and [Bugtraq](http://www.securityfocus.com/), which contain security advisories and discussions about existing and new vulnerabilities.
+* Black-hat literature.
