@@ -51,3 +51,22 @@ To help quantify the risk, you have to ask the following:
 * How many unmitigated vulnerabilities are currently extant?
 * Is additional testing necessary? 
 * What can we do to make this product safer?
+
+## Assigning Severity
+### Critical
+* Remote, anonymous user escalation of privilege
+* Arbitrary code execution
+
+### Important 
+* DoS (low bandwidth attack, blue-screen, or long duration)
+* Local elevation of privilege
+* Information disclosure with privacy implications
+* Tampering with user data
+* Spoofing a user or computer
+
+### Moderate
+* Temporary DoS
+* Information disclosure, general
+
+### Low
+* Non-persistent or hard-to-replicate issues
