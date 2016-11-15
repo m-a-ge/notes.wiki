@@ -5,3 +5,12 @@
 **Automating security tests**. Interfaces that are not visible to the human eye are most interesting for security testing. In order to be viewed, such interfaces often require the use of specialized tools. Security test engineers must be familiar with these tools and their limitations. During functional testing it is simpler to automate a testing process, as results for a specific test are easily verified. Establishing whether a security defect has been triggered during security testing is much harder. 
 
 **Deciding when testing is complete**. Choosing when to ship a product is a business decision, and a security test engineer’s job is to provide data to assist the people who must make that business decision. When carrying out functional testing, it is straightforward to determine when testing is complete, because with the help of use cases it is clear how much testing has been done. When carrying out security testing, however, deciding when to stop is more complicated because the test engineer needs to help to quantify the risk and decide whether enough testing has been done to declare the product "safe".
+
+-------------
+
+The four main information sources for security testing are:
+
+* The user interface.
+* Error messages and outputs.
+* Abuse cases.
+* Knowledge of how the system is NOT supposed to work.
