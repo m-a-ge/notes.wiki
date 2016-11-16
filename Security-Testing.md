@@ -3,6 +3,7 @@ Tools:
 * http://www.peachfuzzer.com/
 * WinObj v2.22 - https://technet.microsoft.com/en-us/sysinternals/bb896657.aspx
 
+![](http://i.imgur.com/XNpsWHT.png)
 
 **Identifying helpful sources of information for test planning**. A security test engineer must rely on information supplied by the application itself and must learn to extract that information from the application and its I/O interfaces. Functional testing involves testing an application under its intended functionality and typical user workflow, while in security testing the test engineer frequently deals with scenarios that may not be typical for the common user. Often, exploitation scenarios cannot be derived from an application’s technical specification, but anticipating these scenarios is vital when planning for security testing.
 
@@ -126,3 +127,11 @@ Some of the common categories of input that should be tested include:
 ![](http://i.imgur.com/UF5kNMu.png)
 ### SQL Injection
 ![](http://i.imgur.com/1v0KKjM.png)
+### Buffer Overflow
+![](http://i.imgur.com/bkEx6RX.png)
+
+## Types of Vulnerabilities 
+### Data and Logic Vulnerabilities
+![](http://i.imgur.com/qsVWNGD.png)
+### Format String Vulnerability
+![](http://i.imgur.com/CU8vJLE.png)
