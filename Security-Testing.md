@@ -13,7 +13,22 @@ Tools:
 
 **Deciding when testing is complete**. Choosing when to ship a product is a business decision, and a security test engineer’s job is to provide data to assist the people who must make that business decision. When carrying out functional testing, it is straightforward to determine when testing is complete, because with the help of use cases it is clear how much testing has been done. When carrying out security testing, however, deciding when to stop is more complicated because the test engineer needs to help to quantify the risk and decide whether enough testing has been done to declare the product "safe".
 
-# Fuzz Testing
+## Types of Vulnerabilities 
+### Data and Logic Vulnerabilities
+![](http://i.imgur.com/qsVWNGD.png)
+### Format String Vulnerability
+![](http://i.imgur.com/CU8vJLE.png)
+
+## Type of attacks
+### Stack Overflow
+![](http://i.imgur.com/UF5kNMu.png)
+### SQL Injection
+![](http://i.imgur.com/1v0KKjM.png)
+### Buffer Overflow
+![](http://i.imgur.com/bkEx6RX.png)
+
+## Testing
+### Fuzz Testing
 There two types of fuzz testing:
 * black-box fuzz testing
 * white-bo fuzz testing
@@ -22,6 +37,13 @@ A fuzzer can rely either on mutation or generation, depending on how test data i
 
 There are numerous fuzzing frameworks (such as SPIKE and Peach) which you should consider using if you need to create your own fuzzer.
 * http://www.peachfuzzer.com/
+
+## Input Testing
+Some of the common categories of input that should be tested include:
+
+* SQL queries being passed to a database (SQL injection).
+* Script code being passed to a scripting engine or Web browser (cross-site scripting).
+* Commands being passed to an operating system or to a command-line interface (command injection). 
 
 -------------
 
@@ -110,28 +132,6 @@ Identify shared assets for testing by locating:
 * Shared synchronized objects, such as events, semaphores, mutexes, and lock files created by one application and/or shared by several applications. 
 * Communication channels, such as sockets, pipes, and shared memory.
 
-## Testing
-Some of the common categories of input that should be tested include:
-
-* SQL queries being passed to a database (SQL injection).
-* Script code being passed to a scripting engine or Web browser (cross-site scripting).
-* Commands being passed to an operating system or to a command-line interface (command injection). 
-
 ## Fault Injection
 * **Run-time fault injection**. Tools are used to get between the application and the OS to control responses from system calls and deny resources such as memory, disk space, files, and libraries. 
 * **Source-based fault injection**. Source statements are modified so that internal data can be set to values that cause exception conditions to evaluate to true. Source-based fault injection requires access to the source code.
-
-
-## Type of attacks
-### Stack Overflow
-![](http://i.imgur.com/UF5kNMu.png)
-### SQL Injection
-![](http://i.imgur.com/1v0KKjM.png)
-### Buffer Overflow
-![](http://i.imgur.com/bkEx6RX.png)
-
-## Types of Vulnerabilities 
-### Data and Logic Vulnerabilities
-![](http://i.imgur.com/qsVWNGD.png)
-### Format String Vulnerability
-![](http://i.imgur.com/CU8vJLE.png)
