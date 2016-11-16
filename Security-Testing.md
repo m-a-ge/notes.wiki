@@ -1,3 +1,9 @@
+Tools:
+* https://www.owasp.org/index.php/OWASP_Testing_Guide_v4_Table_of_Contents
+* http://www.peachfuzzer.com/
+* WinObj v2.22 - https://technet.microsoft.com/en-us/sysinternals/bb896657.aspx
+
+
 **Identifying helpful sources of information for test planning**. A security test engineer must rely on information supplied by the application itself and must learn to extract that information from the application and its I/O interfaces. Functional testing involves testing an application under its intended functionality and typical user workflow, while in security testing the test engineer frequently deals with scenarios that may not be typical for the common user. Often, exploitation scenarios cannot be derived from an application’s technical specification, but anticipating these scenarios is vital when planning for security testing.
 
 **Choosing an appropriate set of inputs**. During security testing the test engineer has to consider from where the inputs are coming, how much trust can be placed in an input source, and what could go wrong if this trust is misplaced. During functional testing the test engineer will most commonly use expected inputs derived from use cases, whereas during security testing the test engineer is required to use unexpected and malicious inputs that may expose a security problem.
