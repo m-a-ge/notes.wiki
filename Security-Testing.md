@@ -93,3 +93,7 @@ Identify shared assets for testing by locating:
 * Shared synchronized objects, such as events, semaphores, mutexes, and lock files created by one application and/or shared by several applications. 
 * Communication channels, such as sockets, pipes, and shared memory.
 
+
+## Type of attacks
+### Stack Overflow
+![](http://i.imgur.com/UF5kNMu.png)
