@@ -43,6 +43,13 @@ Dangerous input can be categorized into the following groups:
 
 ## Data and Logic Vulnerabilities
 
+## Type of errors that can be exploited
+* out-of-bounds memory access errors, 
+* off-by-one errors, 
+* segfaults, and 
+* remote code execution. 
+
+
 ## Automated Security Testing
 The Value of Automated Security Testing:
 * **Larger coverage**. Coverage refers to the percentage of security-critical functions that are exercised by different inputs during a security test. Security testing tools help achieve a substantially larger coverage.
