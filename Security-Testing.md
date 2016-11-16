@@ -103,3 +103,5 @@ Some of the common categories of input that should be tested include:
 ## Type of attacks
 ### Stack Overflow
 ![](http://i.imgur.com/UF5kNMu.png)
+### SQL Injection
+![](http://i.imgur.com/1v0KKjM.png)
