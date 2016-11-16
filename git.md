@@ -10,6 +10,7 @@ Commands | Comments
 `git log` | shows history of commits
 `git diff` | see changes for files in working directory
 `git diff --staged`<br/>`git diff --cached` | see changes for staged files
+`git diff <commit_A> <commit_B> > my.diff` | save changes introduced between two commits into text file 
 `git rm file_name.ext` | remove file from working directory
 `git mv file_name.ext new_file_name.ext` | renaming file
 `git mv file_name.ext directory/file_name.ext` | move file __file_name.ext__ to sub-directory called __directory__
