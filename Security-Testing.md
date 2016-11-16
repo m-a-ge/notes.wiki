@@ -36,6 +36,13 @@ Dangerous input can be categorized into the following groups:
 * Error codes
 * Return values
 
+### Input Valnerabilities
+#### Buffer Overflow
+
+#### Format String Valnerability
+
+## Data and Logic Vulnerabilities
+
 ## Automated Security Testing
 The Value of Automated Security Testing:
 * **Larger coverage**. Coverage refers to the percentage of security-critical functions that are exercised by different inputs during a security test. Security testing tools help achieve a substantially larger coverage.
