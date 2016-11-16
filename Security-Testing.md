@@ -43,12 +43,12 @@ Dangerous input can be categorized into the following groups:
 
 ## Data and Logic Vulnerabilities
 
-## Type of errors that can be exploited
+## Failures that can be potentially exploited
 * out-of-bounds memory access errors, 
 * off-by-one errors, 
 * segfaults, and 
 * remote code execution. 
-
+* deadlock (an error occurring when two processes are unable to continue because each is waiting for the other to complete a task)
 
 ## Automated Security Testing
 The Value of Automated Security Testing:
@@ -84,3 +84,12 @@ To help quantify the risk, you have to ask the following:
 
 ### Low
 * Non-persistent or hard-to-replicate issues
+
+------------------------
+
+### Shared Assets
+Identify shared assets for testing by locating: 
+
+* Shared synchronized objects, such as events, semaphores, mutexes, and lock files created by one application and/or shared by several applications. 
+* Communication channels, such as sockets, pipes, and shared memory.
+
