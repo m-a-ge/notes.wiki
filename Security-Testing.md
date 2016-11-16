@@ -6,6 +6,16 @@
 
 **Deciding when testing is complete**. Choosing when to ship a product is a business decision, and a security test engineer’s job is to provide data to assist the people who must make that business decision. When carrying out functional testing, it is straightforward to determine when testing is complete, because with the help of use cases it is clear how much testing has been done. When carrying out security testing, however, deciding when to stop is more complicated because the test engineer needs to help to quantify the risk and decide whether enough testing has been done to declare the product "safe".
 
+# Fuzz Testing
+There two types of fuzz testing:
+* black-box fuzz testing
+* white-bo fuzz testing
+
+A fuzzer can rely either on mutation or generation, depending on how test data is created.
+
+There are numerous fuzzing frameworks (such as SPIKE and Peach) which you should consider using if you need to create your own fuzzer.
+* http://www.peachfuzzer.com/
+
 -------------
 
 The four main information sources for security testing are:
