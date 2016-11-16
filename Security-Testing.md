@@ -93,6 +93,12 @@ Identify shared assets for testing by locating:
 * Shared synchronized objects, such as events, semaphores, mutexes, and lock files created by one application and/or shared by several applications. 
 * Communication channels, such as sockets, pipes, and shared memory.
 
+## Testing
+Some of the common categories of input that should be tested include:
+
+* SQL queries being passed to a database (SQL injection).
+* Script code being passed to a scripting engine or Web browser (cross-site scripting).
+* Commands being passed to an operating system or to a command-line interface (command injection). 
 
 ## Type of attacks
 ### Stack Overflow
