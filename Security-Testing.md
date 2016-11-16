@@ -110,6 +110,11 @@ Some of the common categories of input that should be tested include:
 * Script code being passed to a scripting engine or Web browser (cross-site scripting).
 * Commands being passed to an operating system or to a command-line interface (command injection). 
 
+## Fault Injection
+* **Run-time fault injection**. Tools are used to get between the application and the OS to control responses from system calls and deny resources such as memory, disk space, files, and libraries. 
+* **Source-based fault injection**. Source statements are modified so that internal data can be set to values that cause exception conditions to evaluate to true. Source-based fault injection requires access to the source code.
+
+
 ## Type of attacks
 ### Stack Overflow
 ![](http://i.imgur.com/UF5kNMu.png)
