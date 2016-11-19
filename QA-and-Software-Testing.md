@@ -39,5 +39,12 @@ Looking from outside, but with knowledge of internals
 ## Defects Prioritization
 ![Defects Prioritization](http://i.imgur.com/9wF9ut4.png)
 
+## An Example of a Simple Issue Tracking Workflow
+![](http://i.imgur.com/mVqliLq.png)
+
+## Bug Model
+TODO
+
 ## References
 * "Foundations of Programming: Software Quality Assurance" from lynda.com
+* https://www.linkedin.com/learning/paths/become-a-software-quality-assurance-engineer
