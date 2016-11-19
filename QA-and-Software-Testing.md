@@ -27,6 +27,15 @@ Looking from outside, but with knowledge of internals
 5. Performance
 6. Cosmetic
 
+## Issue Tracking Systems
+* Atlassian JIRA
+* Bugzilla
+* FogBugz
+* Apache Bloodhound
+* Assembla
+* Miscrosoft CodePlex
+* YouTrack
+
 ## Defects Prioritization
 ![Defects Prioritization](http://i.imgur.com/9wF9ut4.png)
 
