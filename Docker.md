@@ -549,6 +549,12 @@ docker ps -a | grep 'weeks ago' | awk '{print $1}' | xargs --no-run-if-empty doc
 ```
 Credit - http://stackoverflow.com/a/17237701 and https://twitter.com/jpetazzo/status/347431091415703552
 
+Q: How to remove all Docker images?
+A: Use the following one-liner:
+```bash
+docker images | grep 'weeks ago' | awk '{print $3}' | xargs --no-run-if-empty docker rmi
+```
+
 ```bash
 docker rm $(docker ps -q -f status=exited)
 ```
