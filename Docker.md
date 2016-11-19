@@ -542,26 +542,26 @@ docker run -p 4567:4567 --link redis:redis ilyakhadykin/counter
 ```
 
 # FAQ
-Q: How to remove old Docker containers?
+Q: How to remove old Docker containers?<br>
 A: Use the following one-liner:
 ```bash
 docker ps -a | grep 'weeks ago' | awk '{print $1}' | xargs --no-run-if-empty docker rm
 ```
 Credit - http://stackoverflow.com/a/17237701 and https://twitter.com/jpetazzo/status/347431091415703552
 
-Q: How to remove all Docker images?
-A: Use the following one-liner:
-```bash
-docker images | grep 'weeks ago' | awk '{print $3}' | xargs --no-run-if-empty docker rmi
-```
-
 ```bash
 docker rm $(docker ps -q -f status=exited)
 ```
 Credit - http://stackoverflow.com/a/29474367
 
-Q: How to change where Docker stores its data?
+Q: How to remove all Docker images?<br>
+A: Use the following one-liner:
+```bash
+docker images | grep 'weeks ago' | awk '{print $3}' | xargs --no-run-if-empty docker rmi
+```
 
+
+Q: How to change where Docker stores its data?<br>
 A: Stop and start the Docker daemon, specifying the new location with the `-g` flag.
 ```
 docker daemon -g /home/dockeruser/mydocker
