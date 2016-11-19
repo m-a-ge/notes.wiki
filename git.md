@@ -266,6 +266,16 @@ Reset settings:
 git config --global --unset http.proxy
 ```
 
+## Configure git to not perform any line ending conversions
+If you using Git on Windows, make sure you selected 'Checkout as-is' during setup. Then make sure that you run: `git config --global core.autocrlf false`, so Git will not perform any conversions when checking out or committing text files.
+
+Not doing so may bring issues on Windows with extra '/r' caret return symbols added to shell scripts make them not valid for unix shell.
+```bash
+git config --global core.autocrlf false
+```
+Credit: http://stackoverflow.com/a/35872606/3345737
+
+
 # References
 
 * [Learn Git Branching](http://learngitbranching.js.org/)
