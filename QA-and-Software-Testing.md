@@ -19,5 +19,16 @@ Testing at code level, under the hood
 ### Grey box
 Looking from outside, but with knowledge of internals
 
+## Types of bugs and issues
+1. Crash
+2. Non-functioning
+3. Incorrectly functioning
+4. Incorrectly functioning with Workaround
+5. Performance
+6. Cosmetic
+
+## Defects Prioritization
+![Defects Prioritization](http://i.imgur.com/9wF9ut4.png)
+
 ## References
 * "Foundations of Programming: Software Quality Assurance" from lynda.com
