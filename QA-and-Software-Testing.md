@@ -45,6 +45,11 @@ Looking from outside, but with knowledge of internals
 ## Bug Model
 TODO
 
+## Common Backend Tests
+* Load Tests (shows how your application responds under different amount of load; concurrent users, simultaneous users)
+* Performance Tests (time for an operation to complete under different kinds of load)
+* Stress Tests (maximum number of users your application can handle, extant of scale; consider execution test time)
+
 ## References
 * "Foundations of Programming: Software Quality Assurance" from lynda.com
 * https://www.linkedin.com/learning/paths/become-a-software-quality-assurance-engineer
