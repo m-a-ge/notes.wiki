@@ -32,6 +32,9 @@ Docker Swarm API is compatible with Docker, so we can easily scale to multiple h
 ### Docker Compose
 We can containerize an application with multiple components (db, java etc) using Docker Compose (`docker-compose.yml`) and wire them together.
 
+## Docker Flow
+![](http://i.imgur.com/RszP3Se.png)
+
 ## Installation 
 
 ### Windows
