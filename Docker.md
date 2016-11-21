@@ -35,6 +35,19 @@ We can containerize an application with multiple components (db, java etc) using
 ## Docker Flow
 ![](http://i.imgur.com/RszP3Se.png)
 
+## Tips
+### Attaching and detaching from the container
+Ctrl + P and Ctrl + Q
+```bash
+docker run -d -it ubuntu bash
+
+docker attach container_name
+```
+### Attaching a new process to the container (for debugging)
+```ps
+docker exec -it container_name bash
+```
+
 ## Installation 
 
 ### Windows
