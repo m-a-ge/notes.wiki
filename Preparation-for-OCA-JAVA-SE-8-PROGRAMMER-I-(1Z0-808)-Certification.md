@@ -5,5 +5,8 @@
 ## Learning Resources
 * https://javaranch.com/
 
+## Scope of variables
+TODO
+
 ## Resources
 * https://www.safaribooksonline.com/library/view/oca-java-se/
