@@ -57,3 +57,19 @@ var name = args[1];
 ```
 And pass arguments in order:
 `phantomjs phantom_script.js arg1 arg2 arg3`
+
+## `webpage` API
+```js
+var system = require('system');
+var page = require('webpage').create();
+
+var url = system.args[2];
+
+page.open( url, function( status ) {
+  console.log('#########################################');
+  console.log('Opened ' + url + ' with status: ' + status);
+  page.render('site_screenshot.png');
+
+  phantom.exit();
+});
+```
