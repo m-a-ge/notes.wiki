@@ -20,3 +20,19 @@ via npm:
 ```bash
 npm install -g phantomjs
 ```
+
+## Error Handling
+```js
+// your error handler
+phantom.onerror = function(msg, trace) {
+  var msgStack = ['PHANTOM ERROR: ' + msg];
+  if (trace && trace.length) {
+    msgStack.push( 'TRACE:' );
+    trace.forEach( function(t) {
+      msgStack.push( '->' + (t.file || t.sourceURL) + ': ' + t.line
+    };
+  console.error( msgStack.join('\n'));
+  // exit with negative status code
+  phantom.exit(1);
+};
+```
