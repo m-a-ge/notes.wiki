@@ -24,7 +24,7 @@ npm install -g phantomjs
 ## Error Handling
 ```js
 // your error handler
-phantom.onerror = function(msg, trace) {
+phantom.onError = function(msg, trace) {
   var msgStack = ['PHANTOM ERROR: ' + msg];
   if (trace && trace.length) {
     msgStack.push( 'TRACE:' );
@@ -36,3 +36,24 @@ phantom.onerror = function(msg, trace) {
   phantom.exit(1);
 };
 ```
+
+## System API
+```js
+var system = require('system');
+var os = system.os;
+
+console.log("You're on " + os.architecture + ' ' + os.name + ' machine.\n');
+```
+### Read System Arguments
+```js
+var system = require('system');
+var args = system.args;
+
+if (args.length < 2) {
+  throw new Error( 'Arguments are missing!');
+}
+var scriptName = args[0];
+var name = args[1];
+```
+And pass arguments in order:
+`phantomjs phantom_script.js arg1 arg2 arg3`
