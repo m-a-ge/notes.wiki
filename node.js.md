@@ -6,7 +6,7 @@ node.js differs a lot from conventional languages and frameworks, it doesn't req
 
 **Express** is a recommended option for implementing http server with node, because it's lightweight and supports a lot of cool features like routing and templating engines. But there are other options (`http` module for example)
 
-# node.js Packages
+# `npm` - node.js Packages
 
 **NPM (Node Package Manager)** which is installed with node.js allows us to install Open Source JavaScript libraries developed by community 
 
@@ -40,3 +40,17 @@ In other words, Node.js looks for `node_modules/bar.js` in the current folder fo
 ## Directory-Based Modules
 
 It's a common practice to create directory-based modules using `index.js` inside the directory to include its content to the module.
+
+## `npm` configuration
+Check the current settings:
+```bash
+npm config get registry
+npm config get http-proxy
+npm config get https-proxy
+```
+
+Set proxy:
+```bash
+npm config set proxy http://proxy.company.com:8080
+npm config set https-proxy http://proxy.company.com:8080
+```
