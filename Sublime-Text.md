@@ -6,7 +6,7 @@ Shortcut | Purpose
 **Ctrl + w** | Close the file
 Ctrl + Shift + t | Open recently closed file
 Alt + 1:9 | Switch to certain tab
-Ctrl + Page Up|Page Down | Move between opened tabs
+Ctrl + Page Up/Page Down | Move between opened tabs
 **Ctrl + Tab** | Switch between tabs
 **Ctrl + P** | Opens searchable window with all opened tabs 
 F6 | Turn on\off spell checking
