@@ -109,3 +109,6 @@ education: |
     3 A-Levels
     BSc in the Internet of Things
 ```
+
+## References
+* [ANSIBLE: YAML Syntax](http://docs.ansible.com/ansible/YAMLSyntax.html)
