@@ -14,5 +14,18 @@ The OCA exam consists of multiple-choice questions. There are typically five or 
 ## Scope of variables
 TODO
 
+## package and import Statements
+`package` statement:
+* The `java.lang` package that houses the core language classes is imported by default.
+* If a class includes a `package` statement that does not map to the relative directory structure, the class will not be usable.
+* The package names beginning with `java.*` and `javax.*` are reserved.
+* Package names should be lowercase. Individual words within the package name should be separated by underscores.
+* Oracle includes more than 200 packages in the Java SE 8 API
+
+`import` statement:
+* `import java.net.*;`
+* `static import` statements allow you to import static members of a class(es)
+
+
 ## Resources
 * https://www.safaribooksonline.com/library/view/oca-java-se/
