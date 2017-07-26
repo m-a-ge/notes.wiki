@@ -244,12 +244,30 @@ println(r)
 ### List
 ```groovy
 List nums = [3, 1, 4, 1, 5, 9, 2, 6, 5]
+List numsLinkedList = [3, 1, 4, 1, 5, 9, 2, 6, 5] as LinkedList
 println nums
 println nums.class.name
 nums -1 -5
 nums * 2
 nums + [3, 5]
 nums << 100
+```
+
+### Map
+```groovy
+def map = [a:1, b:2, c:2]
+map.put('d', 3)
+map['e'] = 1
+println map
+println map.class.name // throws Exception since dot '.' operator has been already overloaded
+println map.getClass().name // LinkedHashMap
+```
+
+### Set
+```groovy
+List numsSet = [3, 1, 4, 1, 5, 9, 2, 6, 5] as Set // as SortedSet
+println numsSet 
+println numsSet.class.name
 ```
 
 ## References
