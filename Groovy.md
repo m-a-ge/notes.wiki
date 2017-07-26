@@ -34,6 +34,8 @@ NOTE: The Groovy compiler knows how to compile Java, too
 * `groovyConsole` - a simple IDE distributed with the language (something similar to Python`s IDLE)
 
 ## The Language
+### Idioms
+* last evaluated expression is always returned by default, no return needed `String toString() { "$classField1 $classField2" }`
 
 ### Automatic imports
 In Java, if you don’t add any import statements you get `java.lang.*` automatically.
@@ -204,6 +206,28 @@ Using a tilde on a slashy string turns it into an instance of `java.util.regex.P
 assert ~/abcd/ instanceof java.util.regex.Pattern
 ```
 A more detailed discussion of regular expressions in Groovy can be found at http://groovy.codehaus.org/Regular+Expressions.
+
+### POGO (Plain Old Groovy Object)
+```groovy
+import groovy.transform.*
+@EqualsAndHashCode // Groovy Annotation generates .equals() and .hashCode()
+@TupleConstructor
+//@Cannonical generates toString(), equals(), hashCode() and tuple constructor
+class Person {
+   String first
+   String last
+
+   String toString() { "$first $last" }
+}
+
+Person p = new Person()
+p.setFirst('David')
+p.last = 'Ortiz' // calls setter method, does not violates encapsulation 
+println "${p.getFirst()} ${p.last}"
+
+Person pConstructor = new Person(first: 'Name', last: 'Surname') // calls setters using provided Map
+println pConstructor.toString()
+```
 
 ## Collections
 ### Range
