@@ -35,7 +35,16 @@ NOTE: The Groovy compiler knows how to compile Java, too
 
 ## The Language
 ### Idioms
-* last evaluated expression is always returned by default, no return needed `String toString() { "$classField1 $classField2" }`
+* last evaluated expression is always returned by default, no return needed 
+```groovy
+String toString() { 
+   "$classField1 $classField2" 
+}
+````
+* if closure is the last parameter of a method you can specify it outside of parentheses 
+```groovy
+10.downto(7) { println it }
+```
 
 ### Automatic imports
 In Java, if you don’t add any import statements you get `java.lang.*` automatically.
@@ -229,6 +238,13 @@ Person pConstructor = new Person(first: 'Name', last: 'Surname') // calls setter
 println pConstructor.toString()
 ```
 
+### for in loop
+```groovy
+for (n in nums) {
+    println n // def is assumed
+}
+```
+
 ## Collections
 ### Range
 ```groovy
@@ -268,6 +284,34 @@ println map.getClass().name // LinkedHashMap
 List numsSet = [3, 1, 4, 1, 5, 9, 2, 6, 5] as Set // as SortedSet
 println numsSet 
 println numsSet.class.name
+```
+
+## Closures
+```groovy
+List nums = [3, 1, 4, 1, 5, 9]
+nums.each { 
+   println it // 'it' is a default name for a parameter
+}
+
+nums.each { n ->
+   println n
+}
+
+nums.eachWithIndex { n, idx ->
+    println "nums[$idx] == $n"
+}
+
+Map m = [a:1, b:2, c:2]
+m.each { e ->
+    println "m[${e.key}] == ${e.value}"
+}
+m.each { k, v ->
+    println "m[$k] == $v"
+}
+
+10.downto(7, { println it } ) // Java style
+10.downto(7) { println it } // Idiomatic Groovy
+10.downto 7, { println it } // optional parentheses
 ```
 
 ## References
