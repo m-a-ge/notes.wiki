@@ -320,6 +320,8 @@ nums.collect { it * 2 } // map
     .findAll { it % 3 == 0 } // filter
     .sun() //reduce
 ```
+
+## Special Operators
 ### `*.` operator
 `*.` applies to every element of the collection
 ```groovy
@@ -328,7 +330,36 @@ prinln strings.collect { it.size() }
 println strings*.size() // equivalent to strings.collect wit closure
 println strings.size()
 ```
+### `?.` Null Safety
+`?.` returns null if some property is null and does not throw NullPointerException
 
+### `<=>` Spaceship
+```groovy
+int x = 3
+int y = 6
+int z = 8
+println x <=> y // invokes compareTo()
+println y <=> y
+println z <=> y
+```
+
+### `?:` Elvis
+#### Groovy Truth
+In Groovy, all the following are true:
+* Non-zero numbers
+* Non-null references
+* Non-empty strings
+* Non-empty collections
+* Regular expressions with a match
+* Boolean true
+
+```groovy
+String name
+String n = (name != null && name.size() > 0 ? name: 'World')
+n = name ? name : 'World'
+n = name ?: 'World' // equivalent to the above 
+println "Hello, %n!"
+```
 
 ## References
 Special thanks to **Ken Kousen**
