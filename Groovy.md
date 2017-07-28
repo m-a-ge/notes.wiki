@@ -313,6 +313,22 @@ m.each { k, v ->
 10.downto(7) { println it } // Idiomatic Groovy
 10.downto 7, { println it } // optional parentheses
 ```
+### map/reduce in Groovy
+```groovy
+List nums = [1, 2, 64, 4, 3]
+nums.collect { it * 2 } // map
+    .findAll { it % 3 == 0 } // filter
+    .sun() //reduce
+```
+### `*.` operator
+`*.` applies to every element of the collection
+```groovy
+List strings = 'this is a list of strings'.split()
+prinln strings.collect { it.size() }
+println strings*.size() // equivalent to strings.collect wit closure
+println strings.size()
+```
+
 
 ## References
 Special thanks to **Ken Kousen**
