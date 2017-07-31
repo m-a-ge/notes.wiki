@@ -10,6 +10,13 @@ Key Ingredients needed for CI:
 * Interrogation environment
 * Teamwork
 
+**Continuous Delivery** is a software development practice witch extends a use of Continuous Integration (CI) by automatic deployment of the last working version of developed software to a required environment. Additional settings may include running automated tests before deployment, schedule deployment time etc. **Production deployment is triggered manually**.
+
+**Continuous Deployment** extends the practice of continuous delivery by automating production deployment meaning that Deployment to Production is triggered automatically.
+
+All three mentioned practices require Integration Server like Jenkins.
+
+
 ## Continuous Delivery/Integration/Deployment
 
 For those not familiar with Continuous Delivery/Integration/Deployment these are all actually quite different concepts. Here are some quick and simple definitions from Wikipedia:
