@@ -14,7 +14,7 @@ Key Ingredients needed for CI:
 
 **Continuous Deployment** extends the practice of continuous delivery by automating production deployment meaning that Deployment to Production is triggered automatically.
 
-All three mentioned practices require Integration Server like Jenkins.
+All three mentioned practices require Integration Server like [Jenkins](https://github.com/m-a-ge/notes/wiki/Jenkins).
 
 
 ## Continuous Delivery/Integration/Deployment
