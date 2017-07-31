@@ -14,7 +14,7 @@ Jenkins acts as engine interacting with third party software/tools using plugins
 ## Docker Container
 More info: https://github.com/jenkinsci/docker
 ```
-docker run -p 8080:8080 -p 50000:50000 -v d:/jenkins:/var/jenkins_home jenkins/jenkins
+docker run -p 8080:8080 -p 50000:50000 -d -v d:/jenkins:/var/jenkins_home jenkins/jenkins
 ```
 
 ## Build and Job Statuses | Color Scheme
