@@ -10,6 +10,13 @@ Features:
 
 Jenkins acts as engine interacting with third party software/tools using plugins
 
+## Running Jenkins
+## Docker Container
+More info: https://github.com/jenkinsci/docker
+```
+docker run -p 8080:8080 -p 50000:50000 -v d:/jenkins:/var/jenkins_home jenkins/jenkins
+```
+
 ## Build and Job Statuses | Color Scheme
 More details: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/java/hudson/model/BallColor.java
 ```java
