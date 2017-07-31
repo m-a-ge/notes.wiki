@@ -2,6 +2,14 @@ TO DO:
 * https://continuousdelivery.com/
 * watch hangouts https://medium.com/continuous-delivery/continuous-delivery-3a4a55baa58a?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.idtgvdcro
 
+**Continuous Integration** is a software development practice in which developers should commit their changes to a master branch at least daily (changes should be relatively small and frequent). This approach solves a merge problem in the end of development cycle. It also guaranties that the team always has a working version of developed software in a master branch.
+Key Ingredients needed for CI:
+* Local workspace
+* Source code repository
+* Automated build
+* Interrogation environment
+* Teamwork
+
 ## Continuous Delivery/Integration/Deployment
 
 For those not familiar with Continuous Delivery/Integration/Deployment these are all actually quite different concepts. Here are some quick and simple definitions from Wikipedia:
@@ -23,3 +31,4 @@ Logo | CD Provider | Overview
 ## References
 
 * [Continuous Delivery: Choosing the right Provider](https://medium.com/continuous-delivery/continuous-delivery-3a4a55baa58a?imm_mid=0e5754&cmp=em-webops-na-na-newsltr_20160701#.idtgvdcro)
+* [Learning Path: Continuous Integration with Jenkins](https://www.safaribooksonline.com/learning-paths/learning-path-continuous/9781491996089)
