@@ -1,5 +1,15 @@
 Jenkins is a highly acclaimed award-winning build and automation orchestration solution. It represents the cumulative efforts of hundreds of open-source developers, quality assurance engineers, and DevOps personnel worldwide.
 
+Features:
+* Intuitive user interface
+* Robust plugin library
+* Scheduled or triggered builds 
+* Distributed builds across multiple machines
+* Build notifications and status monitoring
+* Security model to limit permissions
+
+Jenkins acts as engine interacting with third party software/tools using plugins
+
 ## Build and Job Statuses | Color Scheme
 More details: https://github.com/jenkinsci/jenkins/blob/master/core/src/main/java/hudson/model/BallColor.java
 ```java
@@ -22,3 +32,6 @@ public enum BallColor implements StatusIcon {
     NOTBUILT_ANIME("nobuilt_anime",Messages._BallColor_InProgress(), ColorPalette.GREY),
     ;
 ```
+
+## References
+* [Learning Path: Continuous Integration with Jenkins](https://www.safaribooksonline.com/learning-paths/learning-path-continuous/9781491996089)
