@@ -249,6 +249,11 @@ git push -u origin master
 
 # Settings
 
+## git clone with proxy
+```bash
+git clone https://github.com/m-a-ge/groovy.git --config "http.proxy=http://proxy.example.com:3129"
+```
+
 ## Configure git to use proxy
 
 Check what settings are used right now:
