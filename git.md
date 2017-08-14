@@ -280,6 +280,11 @@ git config --global core.autocrlf false
 ```
 Credit: http://stackoverflow.com/a/35872606/3345737
 
+## Configure git to not validate SSL certificates
+```bash
+git config --global http.sslVerify false
+```
+
 
 # References
 
