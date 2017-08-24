@@ -17,7 +17,7 @@
     * [Vagrant](https://github.com/m-a-ge/notes/wiki/Vagrant)
 10. [Linux](https://github.com/m-a-ge/notes/wiki/Linux)
   * [Shell Commands and Examples](https://github.com/m-a-ge/notes/wiki/Shell-Commands-and-Examples)
-11. [Sublime Text](https://github.com/m-a-ge/notes/wiki/Sublime-Text)
+11. [Sublime Text](https://github.com/m-a-ge/tech_notes/tree/master/sublime_text)
 12. [Git](https://github.com/m-a-ge/notes/wiki/git)
 13. [PowerShell](https://github.com/m-a-ge/notes/wiki/PowerShell)
 14. [QA and Software Testing](https://github.com/m-a-ge/notes/wiki/QA-and-Software-Testing)
