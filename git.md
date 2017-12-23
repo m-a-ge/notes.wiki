@@ -69,6 +69,10 @@ git push -f origin master
 
 
 # config
+List your settings:
+```sh
+git config --list
+```
 ## system
 ```sh
 git config --system
