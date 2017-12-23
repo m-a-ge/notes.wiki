@@ -7,7 +7,7 @@ Commands | Comments
 `git branch` | show a list of branches
 `git branch -a` | show all branches, including remote ones
 `git remote -v` | show all remote repositories with respective links
-`git log` | shows history of commits
+`git log` or `git log --oneline` | shows history of commits
 `git diff` | see changes for files in working directory
 `git diff --staged`<br/>`git diff --cached` | see changes for staged files
 `git diff <commit_A> <commit_B> > my.diff` | save changes introduced between two commits into text file 
