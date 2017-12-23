@@ -7,8 +7,33 @@ node.js differs a lot from conventional languages and frameworks, it doesn't req
 **Express** is a recommended option for implementing http server with node, because it's lightweight and supports a lot of cool features like routing and templating engines. But there are other options (`http` module for example)
 
 # `npm` - node.js Packages
-
 **NPM (Node Package Manager)** which is installed with node.js allows us to install Open Source JavaScript libraries developed by community 
+
+## Initializing package.json
+```sh
+npm init
+```
+
+## Installing an NPM Module
+As a dev dependency:
+```sh
+npm install lite-server --save-dev
+```
+
+## Configuring `start` script
+Edit `package.json` and add required changes for your starter script under `scripts` declaration, for example:
+```sh
+  "scripts": {
+    "start": "npm run lite",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lite": "lite-server"
+  },
+```
+Then you can invoke this command in a root directory of your project:
+```sh
+npm start
+```
+
 
 ## How node.js is scanning for mudules when `require` function is called
 
