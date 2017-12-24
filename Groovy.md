@@ -361,6 +361,24 @@ n = name ?: 'World' // equivalent to the above
 println "Hello, %n!"
 ```
 
+## Parse `json` using `JsonSlurper`
+Here is an example of how to do it (copied from `groovyConsole`):
+```groovy
+import groovy.json.JsonSlurper 
+
+def jsonSlurper = new JsonSlurper()
+def contents = jsonSlurper.parseText('https://raw.githubusercontent.com/exercism/java/master/config.json'.toURL().text)
+
+def exercises = []
+contents.exercises.each{ 
+ if (!it.deprecated) {
+ exercises.add(it.slug)
+ }
+}
+
+exercises
+```
+
 ## References
 Special thanks to **Ken Kousen**
 
