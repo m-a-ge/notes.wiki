@@ -1,5 +1,4 @@
 ## Advantages of Amazon S3
-* encryption by default
 * automatic scaling
 * 99.9 uptime (highly reliable)
 * built-in security (allows you to create ACLs on object level etc)
@@ -9,8 +8,9 @@
 * store files of any size
 * Torrent tracking and seeding
 * sharing the data with a temporary URL
-* logging
-* versioning
+* access logging
+* file versioning
+* supports encryption 
 
 ## Amazon S3 concepts
 ### Bucket
@@ -50,3 +50,11 @@ While creating an object, a key will be assigned to the object. This key will be
 * static website hosting
 * video hosting (can be used for video streaming)
 * backups (Amazon S3 can also be configured to move the old data over to Amazon Glacier for archiving, as the Glacier costs less as compared to S3)
+
+## Bucket operations
+Consider the following during bucket creation:
+* choose the region you want
+* enable versioning if required
+* enable logging if required (to the other bucket as recommended)
+* enable encryption if required
+
