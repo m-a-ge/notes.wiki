@@ -58,3 +58,6 @@ Consider the following during bucket creation:
 * enable logging if required (to the other bucket as recommended)
 * enable encryption if required
 
+## Accessing Objects in S3 Bucket using AWS Java SDK
+1. Download AWS SDK for Java - http://aws.amazon.com/sdk-for-java
+2. Get access and secret keys by setting up a new AWS user in AWS IAM (Identity & Access Management)
