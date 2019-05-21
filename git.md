@@ -1,3 +1,6 @@
+# What is Git?
+Git Keeps track of changes (especially text changes). Thus it is considered as a Version Control System (VCS) and used as Source Code Management (SCM).
+
 # Commands
 Commands | Comments
 -------- | --------
