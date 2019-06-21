@@ -210,6 +210,31 @@ When the interactive `rebase` dialog opens, you have the ability to do 3 things:
 git rebase -i HEAD~4
 ```
 
+# Rebase from a known branch
+1. Find out base for future rebase:
+```sh
+git merge-base  your local_branch remote_repo_name/master
+> c0faaea49f90484d0bc99e02fcf9da204e2819ac
+```
+2. Use given commit hash in the following command:
+```sh
+git rebase -i HASH
+```
+3. Perform rebase:
+```sh
+git rebase remote_repo_name/master
+```
+4. Resolve conflicts and finish rebase by:
+```sh
+git rebase --continue
+```
+5. Push your changes:
+```sh
+git config --global push.default simple
+git push -f
+```
+Source: https://github.com/edx/edx-platform/wiki/How-to-Rebase-a-Pull-Request
+
 ## HEAD
 
 HEAD is the symbolic name for the currently checked out commit -- it's essentially what commit you're working on top of.
