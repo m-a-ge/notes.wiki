@@ -352,3 +352,11 @@ Errors:
 #### Formatting
 - file size - keep small
 - horizontal length - no need to scroll
+
+#### Refactoring with IntelliJ IDEA
+- Extract to constant - `Ctrl+Alt+C`
+- `Ctrl+Alt+N` - Refactor | Inline | Inline... 
+- `Ctrl+Alt+P` - Refactor | Parameter...
+- `Ctrl+Alt+M` - Refactor | Extract | Method... 
+- `Ctrl+Shift+Down` - Move Statement Down
+- `Shift+F6` - rename occurrences 
