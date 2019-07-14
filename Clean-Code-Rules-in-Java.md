@@ -1,6 +1,6 @@
 ## Naming Conventions
 
-## 1 Intention-Revealing Names
+### 1 Intention-Revealing Names
 
 1.1 Why does it exist?
 
@@ -46,13 +46,13 @@ public class GarageServiceImpl implements GarageService {
 }
 ```
 
-## 2 Avoid disinformation
+### 2 Avoid disinformation
 Do not use words that have more than one meaning
 
-## 3 Make meaningful distinctions
+### 3 Make meaningful distinctions
 Do not use a different spelling just because the name is already taken
 
-## 4 Use pronounceable names
+### 4 Use pronounceable names
 It will be easier to remember and use
 
 Bad:
@@ -76,7 +76,7 @@ public class Car {
 }
 ```
 
-## 5 Avoid Encoding
+### 5 Avoid Encoding
 No type encoding is needed, do not use 'I' for interfaces
 
 Bad:
@@ -92,7 +92,7 @@ public interface GarageService {
 }
 ```
 
-## 6 Searchable names
+### 6 Searchable names
 6.1 Name should be search-friendly
 
 6.2 Single-letter names should ONLY be used as local variables inside short methods
@@ -115,22 +115,22 @@ public int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException {
 }
 ```
 
-## 7 Class and Object names
+### 7 Class and Object names
 7.1 Should have noun phrase names
 
 7.2 Should not be a verb
 
-## 8 Method names
+### 8 Method names
 8.1 Should have verb phrase names
 
 8.2 Method argument names should describe their intent 
 
-## 9 Do not be Cute
+### 9 Do not be Cute
 9.1 Choose Clarity over Humor
 
 9.2 Say what you mean. Mean what you say 
 
-## 10 Pick One Word per Concept
+### 10 Pick One Word per Concept
 10.1 One word per one abstract Concept
 
 Bad:
@@ -153,7 +153,7 @@ Ex. choosing among:
 - get/fetch/retrieve
 - controller/manager/driver
 
-## 11 Use Solution Domain names
+### 11 Use Solution Domain names
 11.1 Computer Science terms
 
 11.2 Algorithm names
@@ -164,10 +164,10 @@ Ex.:
 - `AccountVisitor` when implemented using `Visitor Pattern`
 - `jobQueue` for a `Queue` dataStructure etc
 
-## 12 Use Problem Domain names
+### 12 Use Problem Domain names
 Where there is no "programmer-ease"
 
-## 13 Methods & Classes
+### 13 Methods & Classes
 13.1 The longer the scope of a function, the shorter its name should be
 
 13.2 Long and precise names when used in small scopes
@@ -206,7 +206,7 @@ Ex.:
 - Long Method/Class scope = Short name
 - Short scope = Long name
 
-## 14 Variables & Parameters
+### 14 Variables & Parameters
 14.1 The length of a name should correspond to the size of its scope
 
 14.2 Local variables of a short method or small block can have short names
@@ -222,8 +222,73 @@ Ex.:
 - Long Variable scope = Long name
 - Short Variable scope = Short name
 
-## Summary
+### Summary
 - choosing good names requires good descriptive skills
 - don't be afraid to Rename
 - strive for Readability
 - use refactoring tools
+
+## Functions/Methods
+Functions help us achieve:
+- Mudularity
+- High degree of reusability 
+
+### Rules for writing good functions
+
+#### Rule 1 - They should be small
+
+#### Rule 2 - They should be smaller than that
+
+#### How short should a function be?
+- Optionally readable
+- Easy to navigate
+- DRY (Don't repeat yourself)
+- Testable
+
+#### Average functions should be 4 lines long
+
+#### Blocks and Indenting
+Conditional should be one line long
+
+#### Do one thing
+- a function should do one thing
+- it should do it well
+- it should do only this
+
+#### One level of abstraction
+- all code within the function should be at the same level of abstraction
+- the stepdown rule (each level of abstraction should introduce the next)
+
+#### Descriptive Names
+- don't be afraid to use a long name
+- a long descriptive name is better than a short enigmatic name
+- a long descriptive name is better than a long descriptive comment
+
+#### No side-effects
+- side-effects are lies
+- if a function promises to do something, it should not do other hidden things
+- Choose/modify the function name to have an inclusive name of everything it does
+
+#### Command Query Separation
+Functions should:
+- do something
+- return something
+- not do both
+
+#### Prefer Exceptions to returning error codes
+- use exceptions, not error codes (error codes lead to deeply nested structures)
+
+#### Error handling is one thing
+- functions should do one thing
+- error handling is one thing
+
+`try` catch block should be the first line in function and there should not be any extra line before of after it
+
+#### How do you write functions like this?
+- start with long functions
+- refactor
+- shrink methods and re-order them
+- break out into new Classes
+- Adhere to all rules discussed
+
+
