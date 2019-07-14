@@ -291,4 +291,9 @@ Functions should:
 - break out into new Classes
 - Adhere to all rules discussed
 
+### How to extract functions during refactoring?
+- each block - separate function
+- each code section - separate function
+- long conditions - separate function
+- even only one line of code can be extracted
 
