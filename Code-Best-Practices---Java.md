@@ -1,0 +1,144 @@
+## Naming Conventions
+
+## 1 Intention-Revealing Names
+
+1.1 Why does it exist?
+
+1.2 What does it do?
+
+1.3 How is it used?
+
+1.4 Do not use comments, name should be self-explanatory
+
+## 2 Avoid disinformation
+Do not use words that have more than one meaning
+
+## 3 Make meaningful distinctions
+Do not use a different spelling just because the name is already taken
+
+## 4 Use pronounceable names
+It will be easier to remember and use
+
+## 5 Avoid Encoding
+No type encoding is needed, do not use 'I' for interfaces
+
+Bad:
+```java
+public interface IGarageService {
+    int parkCarInFreeGarage(Car pCar) throws FreeGarageIsNotFoundException;
+}
+```
+Good:
+```java
+public interface GarageService {
+    int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException;
+}
+```
+
+## 6 Searchable names
+6.1 Name should be search-friendly
+
+6.2 Single-letter names should ONLY be used as local variables inside short methods
+
+Bad:
+```java
+@Override            
+public int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException {            
+    Integer g;
+    // Business logic below
+}
+```
+
+Good:
+```java
+@Override            
+public int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException {            
+    Integer garage;
+    // Business logic below
+}
+```
+
+## 7 Class and Object names
+7.1 Should have noun phrase names
+
+7.2 Should not be a verb
+
+## 8 Method names
+8.1 Should have verb phrase names
+
+8.2 Method argument names should describe their intent 
+
+## 9 Do not be Cute
+9.1 Choose Clarity over Humor
+
+9.2 Say what you mean. Mean what you say 
+
+## 10 Pick One Word per Concept
+10.1 One word per one abstract Concept
+
+Bad:
+```java
+public class GarageControllerImpl implements GarageService {
+// ...
+}
+```
+
+Good:
+```java
+public class GarageServiceImpl implements GarageService {
+// ...
+}
+```
+
+10.2 A consistent lexicon is a great boon to the programmers who use your code
+
+Ex. choosing among:
+- get/fetch/retrieve
+- controller/manager/driver
+
+## 11 Use Solution Domain names
+11.1 Computer Science terms
+
+11.2 Algorithm names
+
+11.3 Design Pattern names etc.
+
+Ex.:
+- `AccountVisitor` when implemented using `Visitor Pattern`
+- `jobQueue` for a `Queue` dataStructure etc
+
+## 12 Use Problem Domain names
+Where there is no "programmer-ease"
+
+## 13 Methods & Classes
+13.1 The longer the scope of a function, the shorter its name should be
+
+13.2 Long and precise names when used in small scopes
+
+13.3 The longest function names should be given to those functions that are called from just one place
+
+Ex.:
+- Long Method/Class scope = Short name
+- Short scope = Long name
+
+## 14 Variables & Parameters
+14.1 The length of a name should correspond to the size of its scope
+
+14.2 Local variables of a short method or small block can have short names
+
+14.3 Global variables should have long and self-descriptive names
+
+14.4 Single-letter names should be used only for:
+- Counter variables for simple for loops
+- Exception instances in catch blocks
+- Arguments of very short functions
+
+Ex.:
+- Long Variable scope = Long name
+- Short Variable scope = Short name
+
+## Summary
+- choosing good names requires good descriptive skills
+- don't be afraid to Rename
+- strive for Readability
+- use refactoring tools
