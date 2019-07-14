@@ -297,3 +297,58 @@ Functions should:
 - long conditions - separate function
 - even only one line of code can be extracted
 
+### Function parameters
+- small number of parameters
+- no `boolean` flags as parameter
+- do not pass `null`s and do not return a `null`
+- parameters for input - not for output
+
+#### Small number of parameters
+- no parameters is the best case
+- two or three parameters are fine (even though it's hard to read the code with 3 params)
+- we should never use more than three parameters because it's unreadable
+
+### Function Side Effects
+Side effect happens when function changes external state:
+- same function call gives another result
+- causes depending function to cascade side effects
+
+### Temporal Coupling
+- begin-commit
+- open-close
+- start process-join (finish)
+- new-delete
+
+This approach is a source of errors because:
+- it's easy to forget to close/commit
+- order is important
+- increased logic complexity
+
+It's better to encapsulate that logic in one function and use it throughout the Class\module
+
+### Function Structure
+- switch statement
+- structured programming
+- formatting
+
+#### Switch statement and cases
+- missed polymorphism
+- dependency Inversion Principle violation
+- Open/Closed Principle violation
+
+Right way:
+- use polymorphic interface instead
+- use Map instead (for simple cases)
+
+#### Structured programming
+- one entry point
+- one exit point
+- no GOTO
+
+Errors:
+- multiple `return` statements
+- `break` statement in the middle of a loop
+
+#### Formatting
+- file size - keep small
+- horizontal length - no need to scroll
