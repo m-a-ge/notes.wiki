@@ -10,6 +10,42 @@
 
 1.4 Do not use comments, name should be self-explanatory
 
+Bad:
+```java
+public class GarageServiceImpl implements GarageService {
+    static final int[] GARAGES1 = {1, 7}; // more secure garages
+    static final int[] GARAGES2 = {2, 3, 4, 5, 6};
+
+    @Override
+    public int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException {
+        Integer garage;
+        if (car.isClassic()) {
+            garage = someoneHasFreeSpace(GARAGES1);
+        } else {
+            garage = someoneHasFreeSpace(GARAGES2);
+        }
+     }
+}
+```
+
+Good:
+```java
+public class GarageServiceImpl implements GarageService {
+    static final int[] SECURE_GARAGES = {1, 7};             
+    static final int[] SIMPLE_GARAGES = {2, 3, 4, 5, 6};
+
+    @Override
+    public int parkCarInFreeGarage(Car car) throws FreeGarageIsNotFoundException {
+        Integer garage;
+        if (car.isClassic()) {
+            garage = findFreeGarageFrom(SECURE_GARAGES);
+        } else {
+            garage = findFreeGarageFrom(SIMPLE_GARAGES);
+        }
+     }
+}
+```
+
 ## 2 Avoid disinformation
 Do not use words that have more than one meaning
 
@@ -18,6 +54,27 @@ Do not use a different spelling just because the name is already taken
 
 ## 4 Use pronounceable names
 It will be easier to remember and use
+
+Bad:
+```java
+public class Car {
+    private String sManufacturer;
+    private String sModel;
+    private int iYear;
+    //is car classic or not?
+    private boolean clsscCr;
+}
+```
+
+Good:
+```java
+public class Car {
+    private String manufacturer;
+    private String model;
+    private int year;
+    private boolean classic;
+}
+```
 
 ## 5 Avoid Encoding
 No type encoding is needed, do not use 'I' for interfaces
@@ -114,6 +171,34 @@ Where there is no "programmer-ease"
 13.1 The longer the scope of a function, the shorter its name should be
 
 13.2 Long and precise names when used in small scopes
+
+Bad:
+```java
+    private Integer findFreeGarageFrom(int[] garages) {
+        for (int garageNumberToCheckIfItsFree : garages) {
+            if (free(garageNumberToCheckIfItsFree)) return garageNumberToCheckIfItsFree;
+        }
+        return null;
+    }
+
+    private boolean free(int garageNumber) {
+        return garagesList.get(garageNumber) == null;
+    }
+```
+
+Good:
+```java
+    private Integer findFreeGarageFrom(int[] garages) {
+        for (int garage : garages) {
+            if (isGarageFree(garage)) return garage;
+        }
+        return null;
+    }
+
+    private boolean isGarageFree(int garage) {
+        return garagesList.get(garage) == null;
+    }
+```
 
 13.3 The longest function names should be given to those functions that are called from just one place
 
