@@ -360,3 +360,53 @@ Errors:
 - `Ctrl+Alt+M` - Refactor | Extract | Method... 
 - `Ctrl+Shift+Down` - Move Statement Down
 - `Shift+F6` - rename occurrences 
+
+## Comments
+### Comments do not make up for bad code
+- Comments lie
+- if the code is unclear - rewrite it
+
+### Comment is a failure
+- failure to express yourself in code
+- should say thing the code cannot say
+- should be reserved for technical notes
+- avoid non-public java docs comments 
+
+### Good Comments
+- Legal Comments
+- Informative Comments
+- Explanation of Intent
+
+## Do not Repeat Yourself (DRY)
+### How does duplication arise?
+- imposed duplication (when you are required to leave duplicate information in comments, database class mirrors etc)
+
+#### How to avoid?
+ - use code generators
+ - use post-processors
+ - reserve comments for high-level explanation
+
+- inadvertent duplication (when developers do not realize they are duplicating code)
+
+#### How to avoid?
+ - code review
+
+- impatient duplication (when developers understand that they are duplicating code, but duplicate it regardless)
+
+#### How to avoid?
+ - team culture
+ - education
+ - regular code reviews 
+
+- interdeveloper duplication (during team work)
+
+#### How to avoid?
+ - proper project structure
+ - code analysis tools
+ - collaboration
+
+### DRY - Exceptions
+- performance reasons
+- reduce coupling
+- unit/integration tests
+- auto-generated code
