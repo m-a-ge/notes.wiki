@@ -410,3 +410,131 @@ Errors:
 - reduce coupling
 - unit/integration tests
 - auto-generated code
+
+## Error Handling
+### Errors must be handled where they occur
+### To handle an error, detailed information on the error must be provided
+### Use Exceptions Rather Than Return Codes
+
+### Write your try-catch-finally statement first
+- a program can abort at any point in try and resume in Catch
+- Try blocks are like transactions
+- Write tests that force exceptions before implementing handlers
+
+### Use Unchecked Exceptions
+- Checked exceptions violate the Open/Closed Principle and the Dependency Inversion Principle
+- Checked exception cause cascading changes when a new exception is introduced to the low level functions
+
+### Provide Context with Exceptions
+- Exceptions should provide enough context to determine the source and location of an error
+- Use informative error messages
+- Mention the operation that failed and the type of failure
+- Throw very Specific Exceptions
+
+## Code Quality
+### Cyclomatic Complexity 
+Indicates the complexity in the program
+
+The number of linerly-independent paths within a section of code.
+
+Affects other metrics, like Maintainability Index.
+
+Cyclomatic Complexity ranges:
+- under 5 - Good
+- 5-10 - Ok
+- 10+ - Too complex, needs refactoring
+
+Tools to track: SonarQube
+
+### Lack of Cohesion in Methods
+Reflects the Design Quality.
+
+A measure of the correlation between the methods and the local instance variables of a class.
+
+High cohesion indicates good class subdivision.
+
+Tools to track: IDE plugins
+- Java - MetricsReloaded (IntelliJ IDEA)
+
+### Coupling between Objects
+Reflects the Design Quality.
+
+The number of classes coupled to a given class.
+
+Disadvantages of higher Coupling:
+- a change forces a ripple effect
+- harder to reuse or test
+
+Tools to track: IDE plugins
+- Java - MetricsReloaded (IntelliJ IDEA)
+
+### Code Coverage
+A metric for finding untested parts of a codebase.
+
+The degree to which the source code of a program is executed when a particular test suite runs.
+
+- the higher the better
+- does not guarantee the effectiveness of tests
+- should be combined with appropriate assertions
+
+Tools to track: SonarQube 
+
+### Unit Tests Success Percentage
+Successful unit tests during a give Unit Test execution
+
+This should ideally be maintained at 100%
+
+If tests fail:
+- fix the code to pass the unit tests
+- update the unit test
+- remove the obsolete ones and add new tests
+
+Tools to track: SonarQube 
+
+### Duplicate Code Percentage
+Percentage duplicate code structures in the code base
+
+A statement, a block of code, or an entire file.
+
+Code duplication can lead to maintenance nightmares, poor refactoring, and logical contradictions
+
+Tools to track: SonarQube 
+
+### Technical Debt
+Additional development effort needed when code that is easy to implement in the short run is used instead of applying the best overall solution.
+
+Caused by a failure to:
+- document system architectures
+- provide adequate code coverage in QA processes
+- implement standards and conventions
+- properly understand the technologies leveraged
+- refactor code base or architecture to meet changing needs
+
+Strategic and Non-Strategic Tech Debt:
+- **Strategic**: trade-offs are made in a proactive way and are tracked
+- **Non-Strategic**: a result of process deficiencies and bad code quality
+
+Tools to track: SonarQube
+
+### Percentage comment
+Density of comment lines
+
+Density = Comment lines / (LOC + Comment lines) * 100
+
+Use Public documented API % instead
+
+Tools to track: SonarQube
+
+### Rules (static code) Compliance
+- a single number that indicates the violations
+- based on specific language in static code analysis tool
+- recommended values must be closer to 100%
+
+Tools to track: SonarQube
+
+### Summary: Code Quality Metrics
+- no single metric alone can depict the code quality fully
+- setup the metrics in the IDE to be more effective
+- favor tracking trends over absolute numbers
+- use shorter tracking periods
+- change metrics when they stop driving change
