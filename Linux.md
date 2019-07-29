@@ -1,3 +1,21 @@
+# Theory
+## Components of a Linux Distribution
+- Kernel
+- Core GNU utilities such as bash shell
+- Supplemental software such as Gnome desktop environment
+- System Services (systemd)
+- Software Management 
+
+## Linux Distribution
+- Slackware (you should compile software yourself)
+- Debian
+- RedHat Enterprise Linux (offers payed support)
+- SUSE (offers payed support)
+- Ubuntu (based on Debian)
+- Fedora (desktop version of RedHat Enterprise Linux)
+- OpenSUSE (open version of SUSE)
+- CentOS (open version of RedHat Enterprise Linux)
+
 
 # HOWTOs
 ## Creating a New Sudo User
