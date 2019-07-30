@@ -351,6 +351,13 @@ Get-ExecutionPolicy
 Set-ExecutionPolicy -ExecutionPolicy AllSigned
 ```
 
+# HOWTOs
+## Get formatted list of `Path` environment variable (Windows)
+```PowerShell
+$env:Path -split ";" | ft
+```
+
+
 ## References
 1. [Cmdlet Overview][1]
 2. [Geek School: Writing Your First Full PowerShell Script][2]
