@@ -16,6 +16,23 @@
 - OpenSUSE (open version of SUSE)
 - CentOS (open version of RedHat Enterprise Linux)
 
+## Desktop Environments
+- GNOME
+- KDE
+- XFCE
+- Enlightenment
+- LXDE
+
+## Server Applications
+| Port | Protocol | Server Application |
+| ---- |--------- | ------------------ |
+| 22 | SSH | OpenSSH | 
+| 23 | TELNET | telnetd |
+| 25 | SMTP | PostFix, Sendmail | 
+| 53 | DNS | BIND, named, unbound |
+| 67 | BOOTP | dnsmasq, dhcpd |
+| 80 | HTTP | Apache, nginx |
+| 443 | HTTPS | Apache, nginx |
 
 # HOWTOs
 ## Creating a New Sudo User
